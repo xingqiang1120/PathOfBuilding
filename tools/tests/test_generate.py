@@ -348,16 +348,26 @@ class GenerateTest(unittest.TestCase):
         g.state = [{"type": "item_equip", "slot": s, "raw": raw} for s, raw in armour.items()]
         g.state.append({"type": "item_equip", "slot": "Amulet", "raw": generate.with_enchant(armour["Amulet"], "Allocates Eagle Eye")})
         cands = g.fill_candidates()
-        by_slot = {}
+        by_slot, labels = {}, {}
         for slot, group, move in cands:
-            by_slot.setdefault(slot, set()).add(group)
+            by_slot.setdefault(slot, set()).add(group.split(" #")[0])
+            labels.setdefault(slot, set()).add(group)
             self.assertEqual(move[0]["slot"], slot)
         self.assertEqual(set(by_slot), set(generate.FILL_SLOTS))
         self.assertEqual(len(generate.FILL_SLOTS), 8)  # v28: every rare slot
-        self.assertEqual(by_slot["Ring 1"], {"chaos_res", "strength", "dexterity", "intelligence"})  # not the worn accuracy ring
-        self.assertEqual(by_slot["Belt"], {"strength", "ele_attack"})
-        self.assertEqual(by_slot["Body Armour"], {"evasion", "energy_shield", "chaos_res", "high_armour", "high_evasion", "high_es"})  # not the worn armour chest
-        self.assertEqual(by_slot["Gloves"], {"evasion", "energy_shield", "chaos_res", "attack_speed"})
+        # v29: every listing of every group is a candidate (labels 'group #rank'), except the one worn
+        self.assertEqual(by_slot["Ring 1"], {"accuracy", "chaos_res", "strength", "dexterity", "intelligence"})
+        self.assertNotIn("accuracy #5", labels["Ring 1"])  # the worn listing itself is not a candidate
+        self.assertIn("accuracy #6", labels["Ring 1"])
+        self.assertEqual(by_slot["Belt"], {"life_res", "strength", "ele_attack"})
+        self.assertEqual(by_slot["Body Armour"], {"armour", "evasion", "energy_shield", "chaos_res", "high_armour", "high_evasion", "high_es"})
+        self.assertEqual(by_slot["Gloves"], {"armour", "evasion", "energy_shield", "chaos_res", "attack_speed"})
+        self.assertEqual(sum(1 for s, _, _ in cands if s == "Boots"), 3 * 10 + 6 - 1)  # three r3 pools of 10, the chaos pool of 6, minus the worn boots
+        pick = generate.fill_pick("Belt", "ele_attack #3")
+        self.assertEqual((pick["group"], pick["rank"], pick["of"]), ("ele_attack", 3, 10))
+        self.assertIsInstance(pick["price_chaos"], float)
+        self.assertEqual(generate.fill_pick("Belt", "strength")["rank"], 5)  # a plain label is the worn rank
+        self.assertIsNone(generate.fill_pick("Belt", "nope #1"))
         g.state.append({"type": "item_equip", "slot": "Helmet", "raw": generate.with_enchant(armour["Helmet"], "40% increased Cleave Damage")})
         for slot, group, move in g.fill_candidates():
             if slot == "Helmet":

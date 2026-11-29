@@ -234,6 +234,24 @@ class AdviseGearTest(unittest.TestCase):
         self.assertEqual(a.picks["Helmet"]["name"], "Fire Helm")
         self.assertIn("Bad Helm", a.unreadable[0][0][0]["raw"])  # (the move tried, PoB's error)
 
+    def test_doryani_prefers_armour_bases_when_listed(self):
+        es = cand("helmet", "ES Helm", 1, "+200 to maximum Life", "+45% to Fire Resistance", "+45% to Cold Resistance")
+        es["defence"] = {"Energy Shield": 120}
+        ar = cand("helmet", "Armour Helm", 1, "+100 to maximum Life", "+40% to Fire Resistance", "+40% to Cold Resistance")
+        ar["defence"] = {"Armour": 300, "Evasion Rating": 200}
+        self.pool["helmet"] = [es, ar]
+        a = self.advisor(slots=("Helmet",)).run()
+        self.assertEqual(a.prefer_base, "armour")  # Doryani's profile asks for armour bases
+        self.assertEqual(a.picks["Helmet"]["name"], "Armour Helm")  # the ES helm has more life, and is not tried
+        b = self.advisor(slots=("Helmet",), prefer_base="any").run()
+        self.assertEqual(b.picks["Helmet"]["name"], "ES Helm")
+        # nothing with armour listed: every base is tried, and the report says so
+        self.pool["helmet"] = [es]
+        c = self.advisor(slots=("Helmet",)).run()
+        self.assertEqual(c.picks["Helmet"]["name"], "ES Helm")
+        self.assertEqual(c.result()["prefer_base_fallback"], ["Helmet"])
+        self.assertIn("every base was tried", c.report())
+
     def test_budget_parsing(self):
         self.assertEqual(advise_gear.parse_budget("5d", 120), 600)
         self.assertEqual(advise_gear.parse_budget("250c", 120), 250)

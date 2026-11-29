@@ -53,6 +53,9 @@ OUT_DIR = os.path.join(library.ROOT, "library", "advice")
 SLOT_PART = {"Body Armour": "chest", "Helmet": "helmet", "Gloves": "gloves", "Boots": "boots", "Belt": "belt", "Amulet": "amulet",
              "Ring 1": "ring", "Ring 2": "ring", "Weapon 1": "weapon", "Weapon 2": "shield"}
 DEFAULT_SLOTS = ("Helmet", "Gloves", "Boots", "Belt", "Amulet", "Ring 1", "Ring 2")
+ARMOUR_SLOTS = ("Body Armour", "Helmet", "Gloves", "Boots")
+BASE_KIND = {"Str": "armour", "Dex": "evasion", "Int": "energy_shield"}
+DEFENCE_SHOWN = {"armour": "Armour", "evasion": "Evasion Rating", "energy_shield": "Energy Shield"}
 RESIST_FLOOR_PENALTY = 0.05     # per point under the floor (the generator's)
 CHAOS_TARGET, CHAOS_PENALTY = generate.CHAOS_TARGET, generate.CHAOS_PENALTY
 LIFE_FLOOR_PENALTY = 0.002      # per point of life + energy shield under the floor (the generator's)
@@ -154,7 +157,8 @@ def load_pool(rounds, divine, parts=None):
                         continue
                     pool.setdefault(part, []).append({"key": "|".join(str(x) for x in k), "part": part, "name": i["name"], "base": i["base"],
                                                       "text": it["text"], "price": price, "group": group, "round": folder,
-                                                      "pseudo": i.get("pseudo", {}), "item_level": it["item_level"]})
+                                                      "pseudo": i.get("pseudo", {}), "item_level": it["item_level"],
+                                                      "defence": i.get("defence_shown") or {}})
     return pool
 
 
@@ -165,12 +169,17 @@ def market_rounds():
 # --- the advisor -------------------------------------------------------------------------------------------------------
 class Advisor:
     def __init__(self, xml, name, build_id=None, slots=DEFAULT_SLOTS, lock=(), force=(), budget=0.0, floors=None, profile=None, pool=None,
-                 strip=False, focus="balanced", dps="auto", top=3, divine=None, allow_lightning=False):
+                 strip=False, focus="balanced", dps="auto", top=3, divine=None, allow_lightning=False, prefer_base=None):
         """profile: the build-around unique's name, 'none' for no profile, None to take the worn unique that has one.
         force: slots opened even when they hold a unique or a negative-lightning ring. allow_lightning: with a profile that
         avoids lightning resistance, try such candidates (penalised) instead of leaving them out."""
         self.allow_lightning = allow_lightning
         self.excluded = {}  # slot -> number of pool listings left out for their lightning / all-resistance lines
+        # armour pieces: the base kind to prefer ("armour" | "evasion" | "energy_shield" | None): --prefer-base, else the
+        # profile's armourBases (Doryani: Str = armour); a listing counts when its shown defence includes that kind (pure
+        # or hybrid bases); when no listing of a slot has it, every listing is tried (the report says so)
+        self.prefer_base = prefer_base
+        self.prefer_fallback = {}  # slot -> True when the preferred base kind had no listing there
         self.xml, self.name, self.build_id = xml, name, build_id
         self.worn = worn_items(xml)
         self.around, self.profile = profile_for(self.worn, profile)
@@ -185,6 +194,10 @@ class Advisor:
         self.pool = pool or {}
         self.avoid = (self.profile or {}).get("avoidLines")
         self.ignored = set((self.profile or {}).get("ignoreResistPenalty", []))
+        if self.prefer_base is None and self.profile and self.profile.get("armourBases"):
+            self.prefer_base = BASE_KIND.get(self.profile["armourBases"])
+        if self.prefer_base == "any":
+            self.prefer_base = None
         self.lock = set(lock)
         self.taken_as = {}  # element -> (slot, line) of a worn locked item converting 100% of its hits to another element
         self.force = set(force)
@@ -320,6 +333,10 @@ class Advisor:
             kept = [c for c in cands if self.lightning_of(c) <= 0]
             self.excluded[slot] = len(cands) - len(kept)
             cands = kept
+        if self.prefer_base and slot in ARMOUR_SLOTS:
+            kept = [c for c in cands if (c.get("defence") or {}).get(DEFENCE_SHOWN[self.prefer_base])]
+            self.prefer_fallback[slot] = not kept
+            cands = kept or cands
         return cands
 
     def rank(self, slot, picks, limit):
@@ -419,6 +436,7 @@ class Advisor:
                               "lightning": self.lightning_of(c), "item_level": c["item_level"], "text": c["text"]} for s, c in self.picks.items()},
                 "spent_chaos": self.spent(), "alternatives": self.alternatives, "history": self.history, "tries": self.tries,
                 "allow_lightning": self.allow_lightning, "excluded_lightning": self.excluded,
+                "prefer_base": self.prefer_base, "prefer_base_fallback": sorted(s for s, f in self.prefer_fallback.items() if f),
                 "minutes": round(self.elapsed / 60, 1), "pool": {p: len(v) for p, v in self.pool.items()},
                 "not_done": ["the passive tree, the gems and the Config are not touched",
                              "slots without a market pool (weapons, shields, flasks, jewels) are not advised",
@@ -434,7 +452,8 @@ class Advisor:
                  + f"; focus {self.focus}; floors life {self.floors['life']}, armour {self.floors['armour']}, fire {self.floors['fire']}, cold {self.floors['cold']}, chaos {self.floors['chaos']}"
                  + (f"; built around {self.around} (lightning resistance ignored; listings with +lightning / +all-resistance lines "
                     + ("tried with a penalty" if self.allow_lightning else "left out: " + ", ".join(f"{s} {n}" for s, n in self.excluded.items())) + ")" if self.around else "") + ".",
-                 f"Open slots: {', '.join(self.open) or '-'}. Locked: " + ("; ".join(f"{s} ({w})" for s, w in self.locked_why.items()) or "-") + ".",
+                 f"Open slots: {', '.join(self.open) or '-'}. Locked: " + ("; ".join(f"{s} ({w})" for s, w in self.locked_why.items()) or "-") + "."
+                 + (f" Armour pieces prefer {self.prefer_base} bases (pure or hybrid)" + (", none listed for " + ", ".join(r["prefer_base_fallback"]) + " so every base was tried there" if r["prefer_base_fallback"] else "") + "." if self.prefer_base else ""),
                  f"Pool: " + ", ".join(f"{p} {n}" for p, n in r["pool"].items()) + f". {self.tries} PoB calculations, {r['minutes']} min.", "",
                  "## Before / after", "",
                  "| | DPS | Life (+ES) | Armour | EHP | Fire / Cold / Lightning / Chaos | Lightning max hit | Phys max hit | Score |", "|---|---|---|---|---|---|---|---|---|"]
@@ -503,6 +522,8 @@ def main(argv=None):
     ap.add_argument("--divine", type=float, default=None, help="chaos per Divine (default: tools/data/gem_prices.json)")
     ap.add_argument("--strip", action="store_true", help="empty the open slots first (rehearsal)")
     ap.add_argument("--allow-lightning", action="store_true", help="Doryani: try listings with +lightning / +all-res lines (penalised) instead of leaving them out")
+    ap.add_argument("--prefer-base", choices=["armour", "evasion", "energy_shield", "any"], default=None,
+                    help="base kind the armour pieces should have (pure or hybrid); default: the profile's (Doryani: armour), else any")
     ap.add_argument("--focus", choices=list(generate.FOCUS), default="balanced")
     ap.add_argument("--dps", choices=["auto", "player", "minion"], default="auto")
     ap.add_argument("--top", type=int, default=3)
@@ -518,7 +539,7 @@ def main(argv=None):
     split = lambda t: [s.strip() for s in t.split(",") if s.strip()]
     adv = Advisor(xml, name, build_id, slots=slots, lock=split(a.lock), force=split(a.force), budget=parse_budget(a.budget, divine),
                   floors=parse_floors(a.floors), profile=a.profile, pool=pool, strip=a.strip, focus=a.focus, dps=a.dps, top=a.top, divine=divine,
-                  allow_lightning=a.allow_lightning)
+                  allow_lightning=a.allow_lightning, prefer_base=a.prefer_base)
     adv.run()
     os.makedirs(a.out, exist_ok=True)
     safe = re.sub(r"[^\w.-]+", "_", name)

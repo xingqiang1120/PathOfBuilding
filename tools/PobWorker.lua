@@ -767,6 +767,19 @@ function methods.ping()
 	return { pong = true, pobVersion = launch.versionNumber, treeVersion = latestTreeVersion }
 end
 
+-- v30: the natural maximum level of each named gem (PoB's gem data): 20 for a gem a vendor sells, below 20 for drop-only
+-- gems (Awakened 5, Empower / Enlighten / Enhance 3, the Greater supports 3 ...); 0 when PoB does not know the name
+function methods.gem_levels(p)
+	ensureBuild(p)
+	local out = { }
+	for _, name in ipairs(p.names or { }) do
+		local _, gemData = build.skillsTab:FindSkillGem(name)
+		out[name] = gemData and { max = gemData.naturalMaxLevel or 20, support = (gemData.tags and gemData.tags.support) and true or false }
+			or { max = 0, support = false }
+	end
+	return out
+end
+
 function methods.summary(p)
 	dirty = true
 	return S.summarize(assert(p.xml, "missing build xml"), p.name or "build")

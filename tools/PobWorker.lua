@@ -472,8 +472,11 @@ end
 local function setGem(gem, name, level, quality)
 	local errMsg, gemData = build.skillsTab:FindSkillGem(name)
 	assert(gemData, errMsg or ("unknown gem '" .. name .. "'"))
+	-- a replaced gem keeps its level only when it stays the same gem: a level-20 support swapped for Awakened Empower
+	-- used to stay level 20 (+19 levels to the main skill; natural maximum 5), found by the user 2026-11-29
+	local carried = (gem.nameSpec or ""):lower() == gemData.name:lower() and gem.level or nil
 	gem.nameSpec, gem.gemId, gem.skillId, gem.gemData, gem.grantedEffect = gemData.name, nil, nil, nil, nil
-	gem.level = level or gem.level or gemData.naturalMaxLevel or 20
+	gem.level = level or carried or gemData.naturalMaxLevel or 20
 	gem.quality = quality or gem.quality or 0
 	gem.enabled = true
 	return gemData.name

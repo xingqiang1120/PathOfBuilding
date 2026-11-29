@@ -547,7 +547,14 @@
   Intimidating Cry、Rallying Cry；武器 Blood Rage、Hydrosphere＋Culling、Automation＋Convocation；鞋子 Herald of Purity、
   MIS＋Elemental Weakness、Frostblink）。Autoexertion／Automation 讓戰吼和 buff 不佔按鍵；真人也會放魔像（這組是冰魔像）。
 
-## T13 home：第 28 版——元抗溢出太多、混沌抗沒滿（2026-11-28 使用者看 v26 的回饋；T11 之後）
+## T15 home：第 28 版——寶石等級修正後的新基準（2026-11-29 使用者發現 Awakened Empower 20 級）
+- 給：home；先做，T13 的程式改到 v29 再接。
+- 問題：`gem_replace` 換寶石時會沿用舊寶石的等級。輔助寶石重選時，20 級的輔助換成 Awakened Empower 也是 20 級，等於主技能 +19 級；Awakened Added Chaos、Brutality、Minion Damage 等也一樣。
+  v27 的 17 個 build 裡，有 13 個是 Awakened Empower 20 級。從輔助重選開始的每一版分數都被灌水，作者組對比也不公平。
+- 修正：阿準在 feature/ai-tools 改 `PobWorker.lua` 的 `setGem`，換成別的寶石時用新寶石的自然上限；加單元測試；`GENERATOR_VERSION = 28`。
+- 內容：全套考試，跟 v27 逐組比，列出每組掉多少 DPS／分數，以及作者組幾組還過。這就是誠實的新基準。
+
+## T13 home：第 29 版（原排 28 版）——元抗溢出太多、混沌抗沒滿（2026-11-28 使用者看 v26 的回饋；T11 之後）
 - 給：home，分支 `home/v28-overcap`；市場 D 輪用使用者的 Chrome（照 MARKET 的規矩：只讀、不存賣家帳號／角色名，CAPTCHA 交給使用者）
 - 狀態：待做（v27 已合併 2026-11-29）
 - 量到的（v26 樣板組，PoB 存檔的溢出值）：火／冰／電 **溢出 100～250%**（Fireball 218/226/158、Spectre 176/223/193），
@@ -571,10 +578,11 @@
   (b) 格擋 25/0。元抗溢出 189/118/97 對作者 5/1/77（T13）。
 - 作者用了 20/24 洞、兩個位移技能，戰吼和 Convocation 用 Autoexertion／Automation 自動放，要按的鍵只有 7 個；也有放冰魔像。
 
-## T14 home：第 29 版——預算一致、武器重選、省鍵寶石（2026-11-29 阿準排，T12 的收穫；T13 之後）
+## T14 home：第 30 版（原排 29 版）——預算一致、武器重選、省鍵寶石（2026-11-29 阿準排，T12 的收穫；T13 之後）
 - 狀態：排隊
-1. **寶石預算跟裝備一致**：基本裝等級（10c）不挑覺醒寶石、Empower／Enlighten／Enhance 這類貴寶石，只用一般寶石（可 20 品質）；
-   畢業裝等級才開放。報告寫出用的是哪一級。
+1. **寶石預算跟裝備一致，寶石也做市場調查**（使用者 2026-11-29：有些寶石很貴）：用使用者的 Chrome 在交易網站查寶石價格（只讀，規矩同 MARKET），
+   像裝備一樣存成價格表，每個寶石按等級和品質分開。基本裝等級（10c）只用買得起的寶石，覺醒寶石和 Empower／Enlighten／Enhance 這類貴寶石通常會被排除，
+   畢業裝等級再放寬；同等級的寶石，高品質、20 級以上的要另外算價錢。報告列出每組用的寶石和估價。
 2. **武器最後重選一次**：現在武器在裸 build 只比分數挑，Guardian 的格擋長杖輸給雙手斧。像光環、輔助那樣，樹長完後把武器池重試一次，
    換了再跑樹換血；跟不換比取高分。
 3. **省鍵寶石**：Autoexertion（戰吼）、Automation（buff）當選項——花洞換按鍵（例：2 洞 0 鍵）；位移技能可以帶第 2 個（看預算）。

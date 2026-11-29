@@ -35,6 +35,18 @@ class GenerateTest(unittest.TestCase):
             self.assertGreaterEqual(m[res], 75)
         self.assertGreater(m["playerDPS"], 0)
 
+    def test_replaced_gem_takes_its_own_natural_level(self):
+        # 2026-11-29 (the user): Awakened Empower swapped in for a level-20 support kept level 20 (+19 levels to the skill)
+        import re
+        for new, top in (("Awakened Empower", 5), ("Empower", 4), ("Awakened Added Chaos Damage", 5)):  # natural max, at most
+            r = WORKER.call("export", {"xml": self.new["xml"], "name": "t", "changes": [
+                {"type": "gem_add", "group": 1, "gem": "Elemental Focus"},
+                {"type": "gem_replace", "group": 1, "gem": "Elemental Focus", "with": new}]})
+            m = re.search(r'<Gem [^>]*nameSpec="' + re.escape(new) + r'"[^>]*', r["xml"])
+            self.assertIsNotNone(m, new)
+            level = int(re.search(r' level="(\d+)"', m.group(0)).group(1))
+            self.assertTrue(1 <= level <= top, f"{new} level {level}")
+
     def test_try_undoes_each_candidate(self):
         c = WORKER.call("candidates", {"xml": self.new["xml"], "name": "t"})
         node = c["passives"][0]["id"]

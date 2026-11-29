@@ -120,11 +120,15 @@ FOCUS = {"damage": 0.5, "balanced": 1.0, "defence": 2.0}
 #     (KEYS_TOTAL 8). When the sockets or keys are full, a skill can only replace one already placed. At the end every
 #     group is placed in a real item slot (group_slot), so PoB shows which item holds which gems. Colours and the cost
 #     of a 6-link are not modelled (reported as assumptions).
-GENERATOR_VERSION = 27
+# 28: gem levels fixed (the user, 2026-11-29: an Awakened Empower at level 20). A gem swapped in by gem_replace kept the
+#     replaced gem's level, so the support retune put Awakened Empower / Awakened Added Chaos Damage / Awakened Brutality
+#     ... in at level 20 (Awakened Empower 20 = +19 levels to the main skill). Now a new gem starts at its natural
+#     maximum. Every version since the support retune was inflated by this; v28 is the honest baseline.
+GENERATOR_VERSION = 28
 # Results of older versions from STILL_VALID_FROM on still count as done in self-play, except for the skills a later
 # version changed (changed_since_valid). Version 9 only changed minion skills (the minion's skill is now chosen),
 # unarmed attacks (empty main hand) and spells that need a staff.
-STILL_VALID_FROM = 27
+STILL_VALID_FROM = 28
 # v27 socket / key budget
 SOCKET_SLOTS = ("Body Armour", "Helmet", "Gloves", "Boots", "Weapon 1", "Weapon 2")
 KEYS_TOTAL = 8  # mouse 3 + QWERT

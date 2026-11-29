@@ -290,9 +290,12 @@ class GenerateTest(unittest.TestCase):
         b = g.budget()
         self.assertEqual((b["free_keys"], b["free_sockets"]), (0, 24 - 6 - 2 - 10))
         moves = g.skill_moves(["Berserk", "Frostbite"], "aura/buff")  # both need a key
-        self.assertTrue(moves and all(m[0]["type"] == "group_replace" for m, _ in moves))  # keys full: swaps only
-        self.assertTrue(any(m[0]["gem"] == "Vulnerability" and m[0]["with"] == "Berserk" for m, _ in moves))
-        self.assertFalse(any(m[0]["gem"] in ("Hatred", "Pride", "Summon Stone Golem") for m, _ in moves))  # no key to give back
+        # keys full: swaps for a keyed group, or (v30) a placed warcry / guard automated to free its key; no plain add
+        self.assertTrue(moves and all(m[0]["type"] in ("group_replace", "gem_add") for m, _ in moves))
+        self.assertTrue(any(m[0]["type"] == "group_replace" and m[0]["gem"] == "Vulnerability" and m[0]["with"] == "Berserk" for m, _ in moves))
+        self.assertFalse(any(m[0].get("gem") in ("Hatred", "Pride", "Summon Stone Golem") for m, _ in moves))  # no key to give back
+        self.assertTrue(any(m[0]["type"] == "gem_add" and m[0]["group"] == "Seismic Cry" and m[0]["gem"] == "Autoexertion"
+                            and m[1] == {"type": "group_add", "gems": ["Berserk"]} for m, _ in moves))
         self.assertEqual(sum(generate.key_cost(s) for s in g.skill_groups()), 6)
         # the blocked skills are measured once as if a key were free, and the best gain is reported: Berserk raises the
         # DPS, a second curse is ignored by the curse limit (nothing is lost, so nothing is reported for it)
@@ -448,6 +451,81 @@ class GenerateTest(unittest.TestCase):
         self.assertEqual([i["gem"] for i in costs["items"]], ["Cleave", "Melee Physical Damage", "Empower", "Hatred"])
         self.assertEqual(costs["total"], emp["chaos"])
         self.assertEqual([i["gem"] for i in costs["drop_gems"]], ["Empower"])
+
+    def test_automated_skills_take_two_sockets_and_no_key(self):
+        # v30: a warcry with Autoexertion (or a guard with Automation) costs 2 sockets and no key; the fill offers it as an
+        # option, converts a placed one to free a key, and the socket plan places the pair together
+        r = WORKER.call("create_build", {"ascendancy": "Slayer", "skill": "Cyclone", "level": 90})
+        g = generate.Generator("Cyclone", "Slayer")
+        g.xml, g.info, g.class_name = r["xml"], r["skillInfo"], r["class"]
+        g.links = ["Melee Physical Damage", "Brutality", "Fortify", "Impale", "Pulverise"]
+        armour, _ = generate.armour_set("Str")
+        g.state = [{"type": "item_equip", "slot": s, "raw": raw} for s, raw in armour.items()]
+        g.state += next(changes for label, changes in generate.weapon_options(r["skillInfo"], "Str") if label == "Two Handed Axe")
+        self.assertEqual(generate.auto_support("Enduring Cry"), None)  # a buff-list warcry (KEY_FREE handles it)
+        self.assertEqual(generate.auto_support("Seismic Cry"), "Autoexertion")
+        self.assertEqual(generate.auto_support("Steelskin"), "Automation")
+        self.assertIsNone(generate.auto_support("Hatred"))
+        g.state.append({"type": "group_add", "gems": ["Seismic Cry", "Autoexertion"]})
+        g.state.append({"type": "group_add", "gems": ["Steelskin"]})
+        self.assertEqual(g.auto_groups(), {"Seismic Cry"})
+        b = g.budget()
+        self.assertEqual(b["sockets_used"], 6 + 2 + 3)  # main link, movement reserve, Seismic Cry + Autoexertion, Steelskin
+        self.assertEqual(b["keys_used"], 1 + 1 + 1)  # main, movement, Steelskin; the automated warcry costs none
+        moves = g.skill_moves(["Rallying Cry"], "warcry")
+        notes = [n for _, n in moves]
+        self.assertIn("warcry: Rallying Cry + Autoexertion (2 sockets, no key)", notes)
+        self.assertIn("warcry: Rallying Cry", notes)
+        # keys full: the plain add is gone, the automated add stays, and converting Steelskin to Automation frees a key
+        g.state += [{"type": "group_add", "gems": [c]} for c in ("Flammability", "Punishment", "Berserk", "Molten Shell")][:0]
+        for c in ("Flammability", "Frostbite", "Conductivity", "Despair", "Berserk"):
+            g.state.append({"type": "group_add", "gems": [c]})
+        self.assertEqual(g.budget()["free_keys"], 0)
+        g.current = g.try_all([[]])[0]["metrics"]  # blocked skills are measured against the current build
+        g.blocked = []
+        moves = g.skill_moves(["Rallying Cry", "Vulnerability"], "warcry")
+        notes = [n for _, n in moves]
+        self.assertIn("warcry: Rallying Cry + Autoexertion (2 sockets, no key)", notes)
+        self.assertNotIn("warcry: Rallying Cry", notes)
+        self.assertIn("warcry: Vulnerability; Steelskin + Automation frees its key", notes)
+        conv = next(m for m, n in moves if n == "warcry: Vulnerability; Steelskin + Automation frees its key")
+        self.assertEqual(conv[0], {"type": "gem_add", "group": "Steelskin", "gem": "Automation"})
+        # the converted state evaluates in PoB and the plan places the pairs
+        g.state = g.state[:-5]  # drop the curses and Berserk again
+        g.state.append({"type": "gem_add", "group": "Steelskin", "gem": "Automation"})
+        self.assertEqual(g.auto_groups(), {"Seismic Cry", "Steelskin"})
+        g.current = g.try_all([[]])[0]["metrics"]
+        g.blocked = []
+        g.plan_sockets()
+        placed = [x for s in generate.SOCKET_SLOTS for x in g.sockets["plan"][s]]
+        self.assertIn("Seismic Cry + Autoexertion", placed)
+        self.assertIn("Steelskin + Automation", placed)
+        self.assertEqual(g.sockets["keys_used"], 2)
+        self.assertEqual(g.sockets["automated"], ["Seismic Cry", "Steelskin"])
+        used = sum(len(g.sockets["plan"][s]) for s in generate.SOCKET_SLOTS)
+        self.assertEqual(sum(g.sockets["capacity"].values()) - sum(g.sockets["free"].values()), used + 2)  # the two pairs
+        costs = g.gem_costs()
+        self.assertIn("Automation", [i["gem"] for i in costs["items"]])
+        self.assertIn("Autoexertion", [i["gem"] for i in costs["items"]])
+
+    def test_weapon_repick_options_clear_the_off_hand(self):
+        # v30: the re-pick tries every other setup; a two-handed option removes the shield the first pick equipped
+        r = WORKER.call("create_build", {"ascendancy": "Slayer", "skill": "Cyclone", "level": 90})
+        g = generate.Generator("Cyclone", "Slayer")
+        g.xml, g.info, g.class_name = r["xml"], r["skillInfo"], r["class"]
+        g.weapon, g.attribute = "One Handed Axe", "Str"
+        armour, _ = generate.armour_set("Str")
+        g.state = [{"type": "item_equip", "slot": s, "raw": raw} for s, raw in armour.items()]
+        g.state += next(changes for label, changes in generate.weapon_options(r["skillInfo"], "Str") if label == "One Handed Axe")
+        self.assertIsNotNone(g.worn("Weapon 2"))  # the shield
+        opts = dict(g.weapon_repick_options())
+        self.assertNotIn("One Handed Axe", opts)
+        self.assertEqual(opts["Two Handed Axe"][0], {"type": "item_remove", "slot": "Weapon 2"})
+        self.assertFalse(any(c["type"] == "item_remove" for c in opts["One Handed Sword"]))  # keeps / re-equips the shield
+        res = WORKER.call("try", {"xml": g.xml, "name": "t", "changes": g.state, "candidates": [opts["Two Handed Axe"]]})[0]
+        self.assertIn("metrics", res)
+        g.gear_from = "x"
+        self.assertEqual(g.weapon_repick_options(), [])
 
     def test_crit_archetype_gear(self):
         hybrid = generate.weapon_options(self.new["skillInfo"], "Int")[0][1][0]["raw"]

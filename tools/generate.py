@@ -142,7 +142,12 @@ FOCUS = {"damage": 0.5, "balanced": 1.0, "defence": 2.0}
 #     (tools/data/gem_prices.json, poe.ninja, built by tools/gem_prices.py): at the basic tier a gem costs at most GEM_CAP
 #     chaos and the highest level within the cap is used (Empower 1 at 9c; Awakened Empower 4 at 77 divine is out); an
 #     Awakened gem with no known price is excluded too. The report lists every gem with its level, kind and price and the
-#     total; POB_GEM_CAP changes the cap (the graduation tier later).
+#     total; POB_GEM_CAP changes the cap (the graduation tier later). Two more from T14: (a) Autoexertion (warcries) and
+#     Automation (guard skills) are options - the skill takes 2 sockets and no key, so a warcry or guard can still come in
+#     when the keys are full, and a placed one can be converted to free a key for another skill (the streamer build of T12
+#     used both: 20 of 24 sockets, 7 keys); (b) the weapon is re-picked once the tree, gems and auras are known (it was chosen
+#     on the bare build by DPS alone: Static Strike / Guardian took a two-handed axe over the block staff its author used) -
+#     every other weapon setup is tried, the best one gets the final tree swap, and the higher score of swap / no swap is kept.
 GENERATOR_VERSION = 30
 # Results of older versions from STILL_VALID_FROM on still count as done in self-play, except for the skills a later
 # version changed (changed_since_valid). Version 9 only changed minion skills (the minion's skill is now chosen),
@@ -459,6 +464,18 @@ KEY_FREE = (set(BUFF_SKILLS) - {"Enduring Cry", "Blood Rage"}) | set(UTILITY[1][
 
 def key_cost(skill):
     return 0 if skill in KEY_FREE else 1
+
+
+# v30: a warcry linked with Autoexertion or a guard skill with Automation is cast for the player: 2 sockets, no key
+AUTO_SUPPORT = {"warcry": "Autoexertion", "guard": "Automation"}
+
+
+def auto_support(skill):
+    """The support that automates a skill (Autoexertion for a warcry, Automation for a guard skill), or None."""
+    for kind, names, _ in UTILITY:
+        if skill in names and kind in AUTO_SUPPORT:
+            return AUTO_SUPPORT[kind]
+    return None
 
 
 def valid_groups(names):
@@ -996,6 +1013,8 @@ class Generator:
         for c in self.state:
             if c["type"] == "group_add":
                 names += c.get("gems", [])
+            elif c["type"] == "gem_add" and c.get("group") not in (1, None):
+                names.append(c["gem"])
             elif c["type"] == "group_replace":
                 names = [c["with"] if n == c["gem"] else n for n in names]
         seen = set()
@@ -1234,6 +1253,21 @@ class Generator:
                 names[names.index(c["gem"])] = c["with"]
         return names
 
+    def auto_groups(self):
+        """The added skills whose group also holds Autoexertion / Automation (v30): 2 sockets, no key."""
+        auto = set()
+        for c in self.state:
+            if c["type"] == "group_add" and c.get("enabled", True) and len(c["gems"]) > 1 and c["gems"][1] in AUTO_SUPPORT.values():
+                auto.add(c["gems"][0])
+            elif c["type"] == "gem_add" and c.get("group") not in (1, None) and c["gem"] in AUTO_SUPPORT.values():
+                auto.add(c["group"])
+            elif c["type"] == "group_replace" and c["gem"] in auto:
+                auto.discard(c["gem"]); auto.add(c["with"])
+        return auto
+
+    def group_key_cost(self, skill, auto=None):
+        return 0 if skill in (auto if auto is not None else self.auto_groups()) else key_cost(skill)
+
     def retune_buffs(self, passes=2):
         """Each aura / buff against every one not taken, once the tree, flasks and supports are known (v20). The buffs
         were chosen on a bare build, where DPS auras filled the reservation; by the end a defensive one may be worth
@@ -1277,9 +1311,10 @@ class Generator:
         """Sockets and keys: capacity, what the main link, the movement reserve and the added groups use, and what is free."""
         cap, info = self.socket_capacity()
         groups = self.skill_groups()
+        auto = self.auto_groups()
         main = 1 + len(getattr(self, "links", []))
-        used_s = main + len(MOVEMENT_GEMS) + len(groups)
-        used_k = 1 + MOVEMENT_KEYS + sum(key_cost(g) for g in groups)
+        used_s = main + len(MOVEMENT_GEMS) + len(groups) + len(auto)  # an automated group holds 2 gems
+        used_k = 1 + MOVEMENT_KEYS + sum(self.group_key_cost(g, auto) for g in groups)
         return {"capacity": cap, "items": {s: (info.get(s) or {}).get("name") for s in SOCKET_SLOTS}, "sockets": sum(cap.values()),
                 "sockets_used": used_s, "keys": KEYS_TOTAL, "keys_used": used_k,
                 "free_sockets": sum(cap.values()) - used_s, "free_keys": KEYS_TOTAL - used_k}
@@ -1290,15 +1325,28 @@ class Generator:
         that could only come in by a swap are logged as blocked, with the score they would have added."""
         b = self.budget()
         groups = self.skill_groups()
+        auto = self.auto_groups()
         moves, blocked = [], []
         for s in pool:
+            sup = auto_support(s)
+            if sup and b["free_sockets"] >= 2:  # v30: the automated version is an option whenever two sockets are free
+                moves.append(([{"type": "group_add", "gems": [s, sup]}], f"{step}: {s} + {sup} (2 sockets, no key)"))
             if b["free_sockets"] >= 1 and b["free_keys"] >= key_cost(s):
                 moves.append(([{"type": "group_add", "gems": [s]}], f"{step}: {s}"))
                 continue
+            if sup and b["free_sockets"] >= 2:
+                continue  # it can come in automated; not blocked
             blocked.append(s)
+            if b["free_sockets"] >= 2 and b["free_keys"] < key_cost(s):
+                # v30: a placed warcry / guard can be automated to free its key for s
+                for g in groups:
+                    gsup = auto_support(g)
+                    if gsup and g not in auto and key_cost(g) >= key_cost(s):
+                        moves.append(([{"type": "gem_add", "group": g, "gem": gsup}, {"type": "group_add", "gems": [s]}],
+                                      f"{step}: {s}; {g} + {gsup} frees its key"))
             for g in groups:
                 after = [s if x == g else x for x in groups]
-                if valid_groups(after) and b["free_keys"] + key_cost(g) >= key_cost(s):
+                if valid_groups(after) and b["free_keys"] + self.group_key_cost(g, auto) >= key_cost(s):
                     moves.append(([{"type": "group_replace", "gem": g, "with": s}],
                                   f"{step}: {s} replaces {g} ({'sockets' if b['free_sockets'] < 1 else 'keys'} full)"))
         if blocked and not getattr(self, "_blocked_measured", {}).get(step):
@@ -1371,8 +1419,10 @@ class Generator:
         # Supported by Added Lightning Damage" (Thunderfist) makes an aura reserve more, and resistance per empty socket is
         # lost (both seen on the authors' items in the v27 exam, -5.8 and -1.9 before this choice).
         placement = []
+        auto = self.auto_groups()
         for g in groups:
-            slots = [s for s in SOCKET_FILL_ORDER if free[s] >= 1]
+            need = 2 if g in auto else 1
+            slots = [s for s in SOCKET_FILL_ORDER if free[s] >= need]
             if not slots:
                 raise RuntimeError(f"socket budget exceeded: no socket left for {g} (capacity {cap})")
             res = self.try_all([[{"type": "group_slot", "gem": g, "slot": s}] for s in slots])
@@ -1383,14 +1433,14 @@ class Generator:
             score_now, slot, metrics = best
             placement.append({"gem": g, "slot": slot, "shift": round(score_now - self.score(self.current), 4),
                               "alternatives": {s: round(sc - score_now, 4) for sc, s, _ in scored if s != slot}})
-            plan[slot].append(g)
-            free[slot] -= 1
+            plan[slot].append(g + (f" + {auto_support(g)}" if g in auto else ""))
+            free[slot] -= need
             self.state.append({"type": "group_slot", "gem": g, "slot": slot})
             self.current = metrics
         if move_slot:
             self.state.append({"type": "group_add", "gems": MOVEMENT_GEMS, "slot": move_slot, "enabled": False,
                                "label": "movement (reserved, not calculated)"})
-        keys_used = 1 + MOVEMENT_KEYS + sum(key_cost(g) for g in groups)
+        keys_used = 1 + MOVEMENT_KEYS + sum(self.group_key_cost(g, auto) for g in groups)
         if keys_used > KEYS_TOTAL:
             raise RuntimeError(f"key budget exceeded: {keys_used} > {KEYS_TOTAL}")
         # the exported build is measured once more (a replay of every change), so the score reported is the build's
@@ -1398,8 +1448,8 @@ class Generator:
         self.sockets = {"capacity": cap, "items": {s: (info.get(s) or {}).get("name") for s in SOCKET_SLOTS},
                         "types": {s: (info.get(s) or {}).get("type") for s in SOCKET_SLOTS}, "plan": plan, "free": free,
                         "keys_used": keys_used, "keys": KEYS_TOTAL, "movement_slot": move_slot, "blocked": self.blocked,
-                        "placement": placement, "score_shift": round(self.score(self.current) - before, 4)}
-        log(f"  [sockets] " + "; ".join(f"{s} {len(plan[s])}/{cap[s]}" for s in SOCKET_SLOTS if cap[s]) + f"; keys {keys_used}/{KEYS_TOTAL}"
+                        "automated": sorted(auto), "placement": placement, "score_shift": round(self.score(self.current) - before, 4)}
+        log(f"  [sockets] " + "; ".join(f"{s} {cap[s] - free[s]}/{cap[s]}" for s in SOCKET_SLOTS if cap[s]) + f"; keys {keys_used}/{KEYS_TOTAL}"
             + f"; score {before:.3f} -> {self.score(self.current):.3f} once placed"
             + (f"; blocked: {', '.join(b['skill'] + ' (+' + str(b['gain']) + ')' for b in self.blocked)}" if self.blocked else ""))
 
@@ -1566,12 +1616,73 @@ class Generator:
         # once everything else is known: the auras against the ones not taken, then the tree swap once more, every
         # candidate measured afresh (v20)
         self.retune_buffs()
+        self.repick_weapon()  # v30: every other weapon setup tried now that the tree, gems and auras are known
         self.fill_and_swap()  # v26: the accessory slots choose their market group, then the final tree swap (both paths tried)
         self.plan_sockets()  # v27: every added gem into a real item's sockets, the movement skill reserved
         self.gem_costs()  # v30: every gem's kind, level and price
         self.elapsed = time.time() - started
         self.recorder.finish(self.current, tie=self.tie)
         return self.current
+
+    # --- weapon re-pick (v30) ----------------------------------------------------------------------------------------
+    def weapon_repick_options(self):
+        """[(label, changes)] - every weapon setup but the worn one; a setup without an off-hand item empties Weapon 2 first
+        (the shield or second weapon the first choice put there)."""
+        if self.gear_from or not getattr(self, "weapon", None) or {"Weapon 1", "Weapon 2"} & set(self.uniques) \
+                or (self.profile and {"Weapon 1", "Weapon 2"} & set(self.profile.get("gear", {}))):
+            return []
+        out = []
+        for label, changes in weapon_options(self.info, self.attribute, self.archetype):
+            if label == self.weapon:
+                continue
+            if self.worn("Weapon 2") and not any(c["slot"] == "Weapon 2" for c in changes):
+                changes = [{"type": "item_remove", "slot": "Weapon 2"}] + changes
+            out.append((label, changes))
+        return out
+
+    def repick_weapon(self):
+        """The weapon was picked on the bare build by DPS alone (Static Strike / Guardian took a two-handed axe over the
+        block staff its author used, T12). Now that the tree, gems and auras are known every other setup is measured; the
+        best one that scores higher gets the final tree swap, and the higher of swap / no swap is kept (both paths get
+        their tree swap: the no-swap path's happens in fill_and_swap, so the comparison here runs it too)."""
+        options = self.weapon_repick_options()
+        self.weapon_repick = {"tried": len(options), "from": getattr(self, "weapon", None), "to": None, "kept": "plain"}
+        if not options:
+            return
+        self.step = "weapon swap"
+        found, _ = self.best([ch for _, ch in options], self.current)
+        if not found:
+            return
+        move, metrics, gain = found
+        label = next(l for l, ch in options if ch == move)
+        self.weapon_repick.update({"to": label, "gain_before_tree": round(gain, 4)})
+        saved = (list(self.state), self.current, list(self.history), dict(self.tree_known))
+        self.retune_tree(fresh=True)
+        plain = (self.score(self.current), list(self.state), self.current, list(self.history), dict(self.tree_known))
+        self.state, self.current, self.history, self.tree_known = list(saved[0]), saved[1], list(saved[2]), dict(saved[3])
+        self.accept("weapon swap", move, metrics, f"weapon: {self.weapon} -> {label}")
+        self.retune_tree(fresh=True)
+        swapped = self.score(self.current)
+        self.weapon_repick.update({"score_plain": round(plain[0], 4), "score_swap": round(swapped, 4),
+                                   "dps_plain": self.dps(plain[2]), "dps_swap": self.dps(self.current)})
+        if swapped > plain[0] + TIE:
+            self.weapon_repick["kept"] = "swap"
+            self.weapon = label
+            log(f"  [weapon swap] {self.weapon_repick['from']} -> {label}: score {plain[0]:.3f} without, {swapped:.3f} with -> kept swap")
+        else:
+            self.state, self.current, self.history, self.tree_known = plain[1], plain[2], list(plain[3]), dict(plain[4])
+            log(f"  [weapon swap] {self.weapon_repick['from']} -> {label}: score {plain[0]:.3f} without, {swapped:.3f} with -> kept plain")
+
+    def weapon_note(self):
+        w = getattr(self, "weapon_repick", None)
+        if not w:
+            return "Weapon re-pick (v30) did not run."
+        if not w["tried"]:
+            return "Weapon re-pick (v30): no other weapon setup to try (author's items, a unique or a profile holds the weapon slots)."
+        if not w["to"]:
+            return f"Weapon re-pick (v30): {w['tried']} other setups measured once the tree, gems and auras were known; none scored higher than {w['from']}."
+        return (f"Weapon re-pick (v30): {w['to']} scored higher than {w['from']} on the finished build (+{w['gain_before_tree']:.3f}); after a tree "
+                f"swap for each, {w['score_swap']:.3f} with it against {w['score_plain']:.3f} without, so the {'new weapon' if w['kept'] == 'swap' else 'first weapon'} is kept.")
 
     # --- gear fill (v26) ---------------------------------------------------------------------------------------------
     def fill_candidates(self):
@@ -1676,6 +1787,7 @@ class Generator:
             ("Weapons ranked without the attribute shortfall penalty (the tree buys the attributes later); the penalty is on "
              "from the first support." if weapon_penalty_deferred() else
              "POB_WEAPON_ATTRIBUTES=penalty: weapons ranked with the attribute shortfall penalty (v24's way)."),
+            self.weapon_note(),
             self.gear_fill_note(),
             self.sockets_note(),
             self.gems_note(),
@@ -1711,10 +1823,11 @@ class Generator:
         s = getattr(self, "sockets", None)
         if not s:
             return "Socket budget (v27) was not applied."
-        used = sum(len(v) for v in s["plan"].values())
+        used = sum(s["capacity"].values()) - sum(s["free"].values())
         return (f"Socket budget (v27): {used} of {sum(s['capacity'].values())} sockets used (sockets as the worn items allow: a declared "
                 f"Sockets line, else the base's limit; all assumed linked where needed, colours not checked), keys {s['keys_used']} of "
-                f"{s['keys']} (main skill 1, movement 1, each curse / warcry / guard / self-cast buff 1, auras and golems 0). "
+                f"{s['keys']} (main skill 1, movement 1, each curse / warcry / guard / self-cast buff 1, auras and golems 0"
+                + (f"; automated with Autoexertion / Automation, 2 sockets and no key: {', '.join(s['automated'])}" if s.get("automated") else "") + "). "
                 f"{' and '.join(MOVEMENT_GEMS)} are placed in {s['movement_slot']} as a disabled group: every player carries a movement skill, "
                 f"PoB does not calculate it." + (" Skills kept out by the budget (best gain they would have added): " +
                 "; ".join(f"{b['skill']} (+{b['gain']:.3f}, {b['reason']})" for b in s["blocked"]) + "." if s["blocked"] else " Nothing was kept out by the budget."))
@@ -1766,7 +1879,7 @@ class Generator:
                       "| Slot | Item | Sockets | Gems |", "|---|---|---|---|"]
             for slot in SOCKET_SLOTS:
                 if s["capacity"].get(slot) or s["plan"].get(slot):
-                    lines.append(f"| {slot} | {s['items'].get(slot) or '-'} | {len(s['plan'][slot])} / {s['capacity'][slot]} | "
+                    lines.append(f"| {slot} | {s['items'].get(slot) or '-'} | {s['capacity'][slot] - s['free'][slot]} / {s['capacity'][slot]} | "
                                  f"{', '.join(s['plan'][slot]) or '-'} |")
             moved = [p for p in s.get("placement", []) if abs(p["shift"]) >= 0.0005 or any(abs(d) >= 0.0005 for d in p["alternatives"].values())]
             if moved:
@@ -1861,7 +1974,7 @@ def main():
             json.dump({"metrics": m, "dps": g.dps(m), "score": g.score(m), "defence": g.defence(m), "penalty": g.penalty(m),
                        "build": path, "report": report, "minutes": g.elapsed / 60, "generator": GENERATOR_VERSION, "tie": g.tie,
                        "gearFill": getattr(g, "gear_fill", None), "sockets": getattr(g, "sockets", None),
-                       "gems": getattr(g, "gems", None)}, f)
+                       "gems": getattr(g, "gems", None), "weaponRepick": getattr(g, "weapon_repick", None)}, f)
     log(f"\nDPS {g.dps(m):,.0f} · life {m.get('Life')} · EHP {m.get('TotalEHP'):,.0f} · {g.elapsed / 60:.1f} min")
     log(f"build:  {path}\nreport: {report}")
 

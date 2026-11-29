@@ -148,7 +148,7 @@ FILL_SLOTS = ("Body Armour", "Helmet", "Gloves", "Boots", "Ring 1", "Ring 2", "A
 # nothing). 0.002 a point: 30 points over on one element are worth 0.06, about two thirds of a 10% DPS node.
 OVERCAP_CAP = float(os.environ.get("POB_OVERCAP_CAP", "0"))
 OVERCAP_VALUE = 0.002
-RESISTS = ("FireResist", "ColdResist", "LightningResist", "ChaosResist")
+RESISTS = ("FireResist", "ColdResist", "LightningResist", "ChaosResist")  # PoB's values are capped; <res>OverCap is the surplus
 
 
 def changed_since_valid(skill, info):
@@ -218,8 +218,9 @@ def market_item(slot, group, avoid=None, choices=None):
 
 
 def resists(m):
-    """{FireResist, ColdResist, LightningResist, ChaosResist} of a metrics dict (v28 report: overcap before / after)."""
-    return {r: m.get(r) for r in RESISTS}
+    """{FireResist, ..., FireResistOverCap, ...} of a metrics dict: PoB's resistances are capped (75 or the raised maximum),
+    the OverCap values are the surplus above the cap (v28 report: overcap before / after)."""
+    return {k: m.get(k) for r in RESISTS for k in (r, r + "OverCap")}
 
 
 ATTR_LINE = re.compile(r"^\+(\d+) to (Strength|Dexterity|Intelligence|all Attributes|(?:Strength|Dexterity|Intelligence) and (?:Strength|Dexterity|Intelligence))$")
@@ -712,7 +713,7 @@ class Generator:
         for res in ("FireResist", "ColdResist", "LightningResist"):
             if res not in ignored and not self.resists_later:
                 p += max(0, 75 - (m.get(res) or 0)) * 0.05
-                p -= min(max(0, (m.get(res) or 0) - 75), OVERCAP_CAP) * OVERCAP_VALUE  # v28: a little value over the cap
+                p -= min(m.get(res + "OverCap") or 0, OVERCAP_CAP) * OVERCAP_VALUE  # v28: a little value over the cap
         # chaos: softer than the elements (real builds 55-85%, gear rarely has room); none when immune (Chaos Inoculation,
         # ChaosMaximumHitTaken is nil). Below CHAOS_FLOOR it is hard, like the elements, and like them it waits for the
         # tree while supports are chosen (resists_later); a profile may list ChaosResist in ignoreResistPenalty
@@ -1642,9 +1643,9 @@ class Generator:
         rp, rf = g["resists_plain"], g["resists_fill"]
         return (f"Gear fill (v28): {swaps}; after the final tree swap the build scored {g['score_fill']:.3f} with the swaps and "
                 f"{g['score_plain']:.3f} without, so the {'swapped' if g['kept'] == 'fill' else 'original'} items are worn. "
-                f"Resistances fire / cold / lightning / chaos without -> with: {rp['FireResist']} / {rp['ColdResist']} / "
-                f"{rp['LightningResist']} / {rp['ChaosResist']} -> {rf['FireResist']} / {rf['ColdResist']} / {rf['LightningResist']} / "
-                f"{rf['ChaosResist']}. Attributes from tree and base: Str {ta['Str']} -> {tb['Str']}, Dex {ta['Dex']} -> {tb['Dex']}, "
+                f"Resistance over the cap fire / cold / lightning without -> with: {rp.get('FireResistOverCap') or 0:g} / {rp.get('ColdResistOverCap') or 0:g} / "
+                f"{rp.get('LightningResistOverCap') or 0:g} -> {rf.get('FireResistOverCap') or 0:g} / {rf.get('ColdResistOverCap') or 0:g} / "
+                f"{rf.get('LightningResistOverCap') or 0:g}; chaos {rp['ChaosResist']} -> {rf['ChaosResist']}. Attributes from tree and base: Str {ta['Str']} -> {tb['Str']}, Dex {ta['Dex']} -> {tb['Dex']}, "
                 f"Int {ta['Int']} -> {tb['Int']}." + over)
 
     def report(self, final):
@@ -1689,17 +1690,17 @@ class Generator:
         gf = getattr(self, "gear_fill", None)
         if gf and gf.get("resists_plain"):
             rp, rf = gf["resists_plain"], gf.get("resists_fill") or gf["resists_plain"]
-            over = lambda r: {k: (None if r[k] is None else round(r[k] - 75)) for k in RESISTS}
+            over = lambda r: {k: (r.get(k + "OverCap") or 0) for k in RESISTS}
             op, of = over(rp), over(rf)
             lines += ["", "## Gear fill (v28)", "",
                       ("Swaps: " + ", ".join(f"{s} -> {grp}" for s, grp in gf["changed"].items()) + f"; kept: {gf['kept']}."
                        if gf["changed"] else "No slot swapped its market group (nothing scored higher)."),
                       f"Resistance over 75% {'counts ' + str(OVERCAP_VALUE) + ' a point up to ' + format(OVERCAP_CAP, 'g') + ' over' if OVERCAP_CAP > 0 else 'is worth nothing'} in the score.", "",
                       "| | Fire | Cold | Lightning | Chaos |", "|---|---|---|---|---|",
-                      f"| Without the fill: resistance (over 75) | {rp['FireResist']} ({op['FireResist']:+}) | {rp['ColdResist']} ({op['ColdResist']:+}) | "
-                      f"{rp['LightningResist']} ({op['LightningResist']:+}) | {rp['ChaosResist']} ({op['ChaosResist']:+}) |",
-                      f"| With the fill: resistance (over 75) | {rf['FireResist']} ({of['FireResist']:+}) | {rf['ColdResist']} ({of['ColdResist']:+}) | "
-                      f"{rf['LightningResist']} ({of['LightningResist']:+}) | {rf['ChaosResist']} ({of['ChaosResist']:+}) |"]
+                      f"| Without the fill: resistance (over the cap) | {rp['FireResist']} (+{op['FireResist']:g}) | {rp['ColdResist']} (+{op['ColdResist']:g}) | "
+                      f"{rp['LightningResist']} (+{op['LightningResist']:g}) | {rp['ChaosResist']} (+{op['ChaosResist']:g}) |",
+                      f"| With the fill: resistance (over the cap) | {rf['FireResist']} (+{of['FireResist']:g}) | {rf['ColdResist']} (+{of['ColdResist']:g}) | "
+                      f"{rf['LightningResist']} (+{of['LightningResist']:g}) | {rf['ChaosResist']} (+{of['ChaosResist']:g}) |"]
         lines += ["", "## Assumptions", "", *[f"- {n}" for n in self.notes().splitlines()[1:]],
                   "- Enemy: pinnacle boss (Config). Condition values PoB leaves at 0 are inferred (pob_scenarios explains them).",
                   "- The search is greedy: it finds a good build, not a proven best one."]

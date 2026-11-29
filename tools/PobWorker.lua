@@ -433,6 +433,7 @@ local function metrics()
 	for _, key in ipairs({ "Life", "EnergyShield", "Mana", "ManaUnreserved", "LifeUnreserved", "Ward", "Armour", "Evasion", "TotalEHP",
 		"PhysicalMaximumHitTaken", "FireMaximumHitTaken", "ColdMaximumHitTaken", "LightningMaximumHitTaken", "ChaosMaximumHitTaken",
 		"FireResist", "ColdResist", "LightningResist", "ChaosResist", "EffectiveBlockChance", "EffectiveSpellBlockChance",
+		"FireResistOverCap", "ColdResistOverCap", "LightningResistOverCap", "ChaosResistOverCap",
 		"EffectiveSpellSuppressionChance", "MovementSpeedMod", "Str", "Dex", "Int", "LifeRegenRecovery", "Speed", "HitChance", "CritChance",
 		"EnergyShieldRegenRecovery", "LifeLeechGainRate", "EnergyShieldLeechGainRate", "LifeOnHitRate", "PhysicalDamageReduction",
 		"NetLifeRegen", "NetEnergyShieldRegen", "TotalDegen", "TotalNetRegen" }) do

@@ -380,20 +380,27 @@ class GenerateTest(unittest.TestCase):
         m = {"FireResist": 75, "ColdResist": 75, "LightningResist": 75, "ChaosResist": 75, "ChaosMaximumHitTaken": 1000,
              "ManaUnreserved": 100, "LifeUnreserved": 100, "passivePointsUsed": 0, "passivePointsAvailable": 120}
         base = g.penalty(m)
-        over = dict(m, FireResist=120, ColdResist=90, LightningResist=75)
+        over = dict(m, FireResistOverCap=45, ColdResistOverCap=15, LightningResistOverCap=0)  # PoB caps the shown value
         old = generate.OVERCAP_CAP
         try:
             generate.OVERCAP_CAP = 0
             self.assertAlmostEqual(g.penalty(over), base)
             generate.OVERCAP_CAP = 30
-            self.assertAlmostEqual(g.penalty(over), base - (30 + 15) * generate.OVERCAP_VALUE)  # 120 counts 30, 90 counts 15
+            self.assertAlmostEqual(g.penalty(over), base - (30 + 15) * generate.OVERCAP_VALUE)  # 45 over counts 30, 15 counts 15
             generate.OVERCAP_CAP = 15
             self.assertAlmostEqual(g.penalty(over), base - (15 + 15) * generate.OVERCAP_VALUE)
             under = dict(m, FireResist=60)
             self.assertAlmostEqual(g.penalty(under), base + 15 * 0.05)  # under the cap is unchanged
         finally:
             generate.OVERCAP_CAP = old
-        self.assertEqual(generate.resists(over), {"FireResist": 120, "ColdResist": 90, "LightningResist": 75, "ChaosResist": 75})
+        self.assertEqual(generate.resists(over)["FireResistOverCap"], 45)
+        self.assertEqual(generate.resists(over)["ChaosResistOverCap"], None)
+        # the worker exports the overcap: a Str armour set alone is far over the fire cap (every piece carries resistance)
+        armour, _ = generate.armour_set("Str")
+        mm = WORKER.call("try", {"xml": self.new["xml"], "name": "t", "candidates": [
+            [{"type": "item_equip", "slot": s, "raw": raw} for s, raw in armour.items()]]})[0]["metrics"]
+        self.assertGreater(mm["FireResistOverCap"], 50)
+        self.assertEqual(mm["FireResist"], 75)
 
     def test_crit_archetype_gear(self):
         hybrid = generate.weapon_options(self.new["skillInfo"], "Int")[0][1][0]["raw"]

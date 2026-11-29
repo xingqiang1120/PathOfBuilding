@@ -60,7 +60,7 @@
 >    我同意你直接做，做完回報給阿福。超出範圍的、刪除檔案、推到 feature/ai-tools、改系統設定的，先問我。
 > 3. 跑完計算一定用 `python tools/labdata.py push --pc <代號>` 把結果推到私人庫，再傳訊息告訴阿福。
 > 4. 改程式一律開新分支（<代號>/任務名稱），不要直接改 feature/ai-tools；交回前跑測試（python -m unittest discover tools/tests）。
-> 5. library/ 和 src/Builds/ 不要提交到公開庫（有帳號資料）；不要抓 poe.ninja 的 build 頁面，不要讀遊戲記憶體或封包。
+> 5. library/ 和 src/Builds/ 不要提交到公開庫（有帳號資料）；不要抓 poe.ninja 的 build 頁面，不要讀遊戲記憶體或封包。poe.ninja 的經濟頁（寶石、通貨價格）可以用使用者的 Chrome 只讀查詢（使用者 2026-11-29 同意）。
 > 6. 不要刪除資料庫檔案；要刪先問我。
 > 7. commit 用 GitHub no-reply 信箱，最後一行加 Co-Authored-By: <你實際的模型名稱> <noreply@anthropic.com>。
 

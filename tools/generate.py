@@ -38,6 +38,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import library  # noqa: E402
+import gem_prices  # noqa: E402
 import simlog  # noqa: E402
 import weights as weightlib  # noqa: E402
 from pob_worker import WORKER  # noqa: E402
@@ -135,11 +136,18 @@ FOCUS = {"damage": 0.5, "balanced": 1.0, "defence": 2.0}
 #     tries every listing of a group (all 10 candidates), not only the worn rank: the pools are ranked by life + resistance,
 #     not by what PoB makes of them, and the picks landed on #1, #6 and #10 (measured on Fireball and Cyclone: score
 #     +0.2 / +0.3, DPS +14%, a third more PoB calculations). POB_FILL_CANDIDATES=rank keeps the v26-v28 way.
-GENERATOR_VERSION = 29
+# 30: gem budget (the user, 2026-11-29: some gems are expensive; T14). Gems a vendor sells are free (bought from Lilly and
+#     levelled to 20: level 20, quality 0). Drop-only gems - natural maximum level below 20 in PoB's data: Awakened,
+#     Empower / Enlighten / Enhance, the Greater supports, Eclipse, Invert the Rules ... - are priced from the market table
+#     (tools/data/gem_prices.json, poe.ninja, built by tools/gem_prices.py): at the basic tier a gem costs at most GEM_CAP
+#     chaos and the highest level within the cap is used (Empower 1 at 9c; Awakened Empower 4 at 77 divine is out); an
+#     Awakened gem with no known price is excluded too. The report lists every gem with its level, kind and price and the
+#     total; POB_GEM_CAP changes the cap (the graduation tier later).
+GENERATOR_VERSION = 30
 # Results of older versions from STILL_VALID_FROM on still count as done in self-play, except for the skills a later
 # version changed (changed_since_valid). Version 9 only changed minion skills (the minion's skill is now chosen),
 # unarmed attacks (empty main hand) and spells that need a staff.
-STILL_VALID_FROM = 29
+STILL_VALID_FROM = 30
 # v27 socket / key budget
 SOCKET_SLOTS = ("Body Armour", "Helmet", "Gloves", "Boots", "Weapon 1", "Weapon 2")
 KEYS_TOTAL = 8  # mouse 3 + QWERT
@@ -155,6 +163,9 @@ OVERCAP_CAP = float(os.environ.get("POB_OVERCAP_CAP", "0"))
 FILL_ALL_CANDIDATES = os.environ.get("POB_FILL_CANDIDATES", "all") == "all"
 OVERCAP_VALUE = 0.002
 RESISTS = ("FireResist", "ColdResist", "LightningResist", "ChaosResist")  # PoB's values are capped; <res>OverCap is the surplus
+# v30 gem budget: drop-only gems (natural maximum level below 20) cost at most GEM_CAP chaos each at the basic tier
+GEM_CAP = float(os.environ.get("POB_GEM_CAP", "10"))
+GEM_PRICES = gem_prices.load()
 
 
 def changed_since_valid(skill, info):
@@ -951,8 +962,53 @@ class Generator:
         linked (Overloaded Intensity needs Intensify: Storm Call / Hierophant benchmark v13, +88% DPS never tried), so
         the pool is read again after every support taken and before the final swaps."""
         cands = WORKER.call("candidates", dict(self.params(), changes=self.state))
-        self.support_pool = [s for s in cands["supports"] if not DELIVERY.search(s)]
+        names = [s for s in cands["supports"] if not DELIVERY.search(s)]
+        self.support_pool = [s for s in names if self.gem_plan(s)]
         return cands
+
+    # --- gem budget (v30) --------------------------------------------------------------------------------------------
+    def gem_plan(self, name):
+        """How the build gets a gem (gem_prices.plan): vendor gems free at level 20, a drop-only gem at the highest level
+        the market table prices within GEM_CAP; None when nothing is affordable (recorded in self.gem_excluded)."""
+        plans = self.__dict__.setdefault("gem_plans", {})
+        if name not in plans:
+            maxes = self.__dict__.setdefault("gem_max", {})
+            missing = [n for n in ([name] + list(getattr(self, "support_pool", []))) if n not in maxes]
+            if missing:
+                maxes.update(WORKER.call("gem_levels", dict(self.params(), names=missing)))
+            natural = maxes.get(name) or 20
+            p = gem_prices.plan(GEM_PRICES, name, natural, GEM_CAP)
+            plans[name] = p
+            if p is None:
+                self.__dict__.setdefault("gem_excluded", {})[name] = gem_prices.plan_reason(GEM_PRICES, name, natural, GEM_CAP)
+        return plans[name]
+
+    def gem_level(self, name):
+        """{"level": L} for a drop-only gem the budget caps below its natural maximum, {} otherwise (PoB's default)."""
+        p = self.gem_plan(name)
+        return {"level": p["level"]} if p and p["kind"] == "drop" else {}
+
+    def gem_costs(self):
+        """Every gem of the finished build with its kind, level and price: the main skill and its links, every added
+        group (the movement skill too). Vendor gems are free; drop-only gems priced as the budget planned them."""
+        items = []
+        names = [self.skill] + list(self.links)
+        for c in self.state:
+            if c["type"] == "group_add":
+                names += c.get("gems", [])
+            elif c["type"] == "group_replace":
+                names = [c["with"] if n == c["gem"] else n for n in names]
+        seen = set()
+        for n in names:
+            if n in seen:
+                continue
+            seen.add(n)
+            p = self.gem_plan(n) or {"kind": "unpriced", "level": None, "chaos": 0.0}
+            items.append({"gem": n, "kind": p["kind"], "level": p["level"], "chaos": round(p["chaos"], 1)})
+        self.gems = {"cap": GEM_CAP, "items": items, "total": round(sum(i["chaos"] for i in items), 1),
+                     "drop_gems": [i for i in items if i["kind"] == "drop"], "excluded": dict(getattr(self, "gem_excluded", {})),
+                     "table": {"league": GEM_PRICES.get("league"), "date": GEM_PRICES.get("date"), "divine": GEM_PRICES.get("divine_in_chaos")}}
+        return self.gems
 
     def pick_supports(self, count=5):
         self.step = "support"
@@ -971,7 +1027,7 @@ class Generator:
     def _pick_supports(self, pool_count):
         for _ in range(pool_count):
             pool = self.narrow("support", [s for s in self.support_pool if s not in self.links])
-            found = self.best([[{"type": "gem_add", "group": 1, "gem": s}] for s in pool], self.current)
+            found = self.best([[{"type": "gem_add", "group": 1, "gem": s, **self.gem_level(s)}] for s in pool], self.current)
             if not found or not found[0]:
                 break
             move, metrics, _ = found[0]
@@ -1444,7 +1500,7 @@ class Generator:
             swapped = False
             for gem in list(self.links):
                 pool = self.narrow("support", [s for s in self.support_pool if s not in self.links])
-                moves = [[{"type": "gem_replace", "group": 1, "gem": gem, "with": s}] for s in pool]
+                moves = [[{"type": "gem_replace", "group": 1, "gem": gem, "with": s, **self.gem_level(s)}] for s in pool]
                 found = self.best(moves, self.current)
                 if found and found[0]:
                     move, metrics, _ = found[0]
@@ -1512,6 +1568,7 @@ class Generator:
         self.retune_buffs()
         self.fill_and_swap()  # v26: the accessory slots choose their market group, then the final tree swap (both paths tried)
         self.plan_sockets()  # v27: every added gem into a real item's sockets, the movement skill reserved
+        self.gem_costs()  # v30: every gem's kind, level and price
         self.elapsed = time.time() - started
         self.recorder.finish(self.current, tie=self.tie)
         return self.current
@@ -1621,6 +1678,7 @@ class Generator:
              "POB_WEAPON_ATTRIBUTES=penalty: weapons ranked with the attribute shortfall penalty (v24's way)."),
             self.gear_fill_note(),
             self.sockets_note(),
+            self.gems_note(),
             "Utility flasks (quality 20, no mods) count as always on; flask slot 1 is left for a life flask.",
             "A guard skill counts as up when hit; a golem's buff counts; warcries count averaged over their cooldown. "
             "Immortal Call and movement skills are not used.",
@@ -1637,6 +1695,17 @@ class Generator:
              "modifiers: other gear would carry them) but not its life. Check each unique's conditions in PoB."
              if self.max_uniques else "No unique items (--uniques N to try some)."),
         ])
+
+    def gems_note(self):
+        g = getattr(self, "gems", None)
+        if not g:
+            return "Gem budget (v30) was not applied."
+        drops = ", ".join(f"{i['gem']} L{i['level']} {i['chaos']:g}c" for i in g["drop_gems"]) or "none"
+        return (f"Gem budget (v30): vendor gems (natural maximum level 20) count as bought from Lilly and levelled: level 20, quality 0, "
+                f"free. Drop-only gems cost at most {g['cap']:g}c each at the highest level within the cap "
+                f"(poe.ninja {g['table']['league']} {g['table']['date']}, Divine {g['table']['divine']}c); used: {drops}; total {g['total']:g}c. "
+                f"{len(g['excluded'])} drop-only supports were out of budget or unpriced"
+                + (" (" + ", ".join(f"{n}: {r}" for n, r in list(g["excluded"].items())[:6]) + (", ..." if len(g["excluded"]) > 6 else "") + ")." if g["excluded"] else "."))
 
     def sockets_note(self):
         s = getattr(self, "sockets", None)
@@ -1728,6 +1797,16 @@ class Generator:
                 lines += ["", "Every listing of every group was tried (not only the worn rank); the listing chosen per slot:", "",
                           "| Slot | Group | Listing | Price |", "|---|---|---|---|"]
                 lines += [f"| {s} | {p['group']} | #{p['rank']} of {p['of']}: {p['name']} | {p['price_chaos']:g}c |" for s, p in picks.items()]
+        gm = getattr(self, "gems", None)
+        if gm:
+            lines += ["", "## Gems (v30)", "",
+                      f"Vendor gems are free (level 20, quality 0). Drop-only gems: at most {gm['cap']:g}c each, highest level within the cap. "
+                      f"Total {gm['total']:g}c.", "",
+                      "| Gem | Kind | Level | Price |", "|---|---|---|---|"]
+            lines += [f"| {i['gem']} | {i['kind']} | {i['level'] if i['level'] is not None else '-'} | {i['chaos']:g}c |" for i in gm["items"]]
+            if gm["excluded"]:
+                lines += ["", f"Drop-only supports kept out ({len(gm['excluded'])}): " +
+                          "; ".join(f"{n} ({r})" for n, r in gm["excluded"].items()) + "."]
         lines += ["", "## Assumptions", "", *[f"- {n}" for n in self.notes().splitlines()[1:]],
                   "- Enemy: pinnacle boss (Config). Condition values PoB leaves at 0 are inferred (pob_scenarios explains them).",
                   "- The search is greedy: it finds a good build, not a proven best one."]
@@ -1781,7 +1860,8 @@ def main():
         with open(os.environ["POB_RESULT_JSON"], "w", encoding="utf-8") as f:
             json.dump({"metrics": m, "dps": g.dps(m), "score": g.score(m), "defence": g.defence(m), "penalty": g.penalty(m),
                        "build": path, "report": report, "minutes": g.elapsed / 60, "generator": GENERATOR_VERSION, "tie": g.tie,
-                       "gearFill": getattr(g, "gear_fill", None), "sockets": getattr(g, "sockets", None)}, f)
+                       "gearFill": getattr(g, "gear_fill", None), "sockets": getattr(g, "sockets", None),
+                       "gems": getattr(g, "gems", None)}, f)
     log(f"\nDPS {g.dps(m):,.0f} · life {m.get('Life')} · EHP {m.get('TotalEHP'):,.0f} · {g.elapsed / 60:.1f} min")
     log(f"build:  {path}\nreport: {report}")
 

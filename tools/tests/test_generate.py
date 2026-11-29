@@ -412,6 +412,43 @@ class GenerateTest(unittest.TestCase):
         self.assertGreater(mm["FireResistOverCap"], 50)
         self.assertEqual(mm["FireResist"], 75)
 
+    def test_gem_budget_prices_drop_only_gems(self):
+        # v30: vendor gems are free at level 20; drop-only gems take the highest level the table prices within the cap;
+        # an Awakened gem over the cap or without a price is kept out of the support pool
+        r = WORKER.call("create_build", {"ascendancy": "Slayer", "skill": "Cleave", "level": 90})
+        g = generate.Generator("Cleave", "Slayer")
+        g.xml, g.info, g.class_name = r["xml"], r["skillInfo"], r["class"]
+        self.assertEqual(g.gem_plan("Melee Physical Damage"), {"kind": "vendor", "level": 20, "chaos": 0.0})
+        self.assertEqual(g.gem_level("Melee Physical Damage"), {})
+        emp = g.gem_plan("Empower")
+        self.assertEqual((emp["kind"], emp["level"]), ("drop", 1))
+        self.assertLessEqual(emp["chaos"], generate.GEM_CAP)
+        self.assertEqual(g.gem_level("Empower"), {"level": 1})
+        self.assertIsNone(g.gem_plan("Awakened Empower"))
+        self.assertIn("over the cap", g.gem_excluded["Awakened Empower"])
+        self.assertIsNone(g.gem_plan("Awakened Multistrike"))
+        self.assertEqual(g.gem_excluded["Awakened Multistrike"], "no price known")
+        self.assertLess(g.gem_max["Awakened Empower"], 20)
+        self.assertEqual(g.gem_max["Melee Physical Damage"], 20)
+        g.state = [{"type": "item_equip", "slot": s, "raw": raw} for s, raw in generate.armour_set("Str")[0].items()]
+        g.refresh_support_pool()
+        self.assertIn("Melee Physical Damage", g.support_pool)
+        self.assertNotIn("Awakened Empower", g.support_pool)
+        self.assertNotIn("Awakened Melee Physical Damage", g.support_pool)
+        self.assertTrue(all(not s.startswith("Awakened") for s in g.support_pool))
+        # the pure table rule
+        t = generate.GEM_PRICES
+        self.assertEqual(generate.gem_prices.plan(t, "Anything", 20, 10)["kind"], "vendor")
+        self.assertIsNone(generate.gem_prices.plan(t, "Greater Multistrike", 3, 10))
+        self.assertEqual(generate.gem_prices.plan(t, "Greater Multistrike", 3, 500)["level"], 1)
+        # accounting
+        g.links = ["Melee Physical Damage", "Empower"]
+        g.state.append({"type": "group_add", "gems": ["Hatred"]})
+        costs = g.gem_costs()
+        self.assertEqual([i["gem"] for i in costs["items"]], ["Cleave", "Melee Physical Damage", "Empower", "Hatred"])
+        self.assertEqual(costs["total"], emp["chaos"])
+        self.assertEqual([i["gem"] for i in costs["drop_gems"]], ["Empower"])
+
     def test_crit_archetype_gear(self):
         hybrid = generate.weapon_options(self.new["skillInfo"], "Int")[0][1][0]["raw"]
         crit = generate.weapon_options(self.new["skillInfo"], "Int", "crit")[0][1][0]["raw"]

@@ -18,6 +18,10 @@ Slots and groups (decision 2026-11-28, tools/TASKS.zh-TW.md T7):
   Amulet:      life_res (life + resistances) or crit_multi (life + resistances + global crit multiplier) to start with;
                strength, dexterity, intelligence for the gear fill
   Belt:        life_res to start with; strength for the gear fill
+Round D (2026-11-29, T13 / v28: "one resistance line fewer, something else instead", for the 8-slot gear fill):
+  Body Armour: chaos_res, high_armour, high_evasion, high_es (life + resistances + chaos / a high local defence)
+  Helmet, Gloves, Boots: chaos_res (boots with movement speed); Gloves: attack_speed; Belt: ele_attack
+  (elemental damage with attack skills). Listings searched with the seller status "In Person (Online in League)".
 """
 import json
 import os
@@ -32,18 +36,22 @@ RANK = 5
 # slot -> {group key in this file: (round folder, pool file, template key in the pool)}
 ARMOUR = {"armour": "armour", "evasion": "evasion", "energy_shield": "energy_shield"}
 ATTR = {"strength": "strength", "dexterity": "dexterity", "intelligence": "intelligence"}  # v26: round C pools
+RD = "2026-11-29-rD"  # v28: round D groups (one resistance line fewer)
+CHEST_D = {"chaos_res": "chaos_res", "high_armour": "high_armour", "high_evasion": "high_evasion", "high_es": "high_es"}
 SOURCES = {
-    "Body Armour": {g: ("2026-11-28-r2", "chest", k) for g, k in ARMOUR.items()},
-    "Helmet": {g: ("2026-11-28-r3", "helmet", k) for g, k in ARMOUR.items()},
-    "Gloves": {g: ("2026-11-28-r3", "gloves", k) for g, k in ARMOUR.items()},
-    "Boots": {g: ("2026-11-28-r3", "boots", k) for g, k in ARMOUR.items()},
+    "Body Armour": {**{g: ("2026-11-28-r2", "chest", k) for g, k in ARMOUR.items()}, **{g: (RD, "chest", k) for g, k in CHEST_D.items()}},
+    "Helmet": {**{g: ("2026-11-28-r3", "helmet", k) for g, k in ARMOUR.items()}, "chaos_res": (RD, "helmet", "chaos_res")},
+    "Gloves": {**{g: ("2026-11-28-r3", "gloves", k) for g, k in ARMOUR.items()}, "chaos_res": (RD, "gloves", "chaos_res"),
+               "attack_speed": (RD, "gloves", "attack_speed")},
+    "Boots": {**{g: ("2026-11-28-r3", "boots", k) for g, k in ARMOUR.items()}, "chaos_res": (RD, "boots", "chaos_res")},
     "Ring 1": {"accuracy": ("2026-11-28-rB", "ring", "accuracy"), "chaos_res": ("2026-11-28-rB", "ring", "chaos_res"),
                **{g: ("2026-11-28-rC", "ring", k) for g, k in ATTR.items()}},
     "Ring 2": {"accuracy": ("2026-11-28-rB", "ring", "accuracy"), "chaos_res": ("2026-11-28-rB", "ring", "chaos_res"),
                **{g: ("2026-11-28-rC", "ring", k) for g, k in ATTR.items()}},
     "Amulet": {"life_res": ("2026-11-28-rB", "amulet", "life_res"), "crit_multi": ("2026-11-28-rB", "amulet", "crit_multi"),
                **{g: ("2026-11-28-rC", "amulet", k) for g, k in ATTR.items()}},
-    "Belt": {"life_res": ("2026-11-28-rB", "belt", "life_res"), "strength": ("2026-11-28-rC", "belt", "strength")},
+    "Belt": {"life_res": ("2026-11-28-rB", "belt", "life_res"), "strength": ("2026-11-28-rC", "belt", "strength"),
+             "ele_attack": (RD, "belt", "ele_attack")},
 }
 RANKS = {"Ring 2": RANK + 1}  # the second ring is the next listing, so the two rings are not the same item
 PREFIX = {"crafted": "{crafted}", "fractured": "{fractured}"}
@@ -97,9 +105,9 @@ def build():
             slots[slot][g] = entry(pools[path], k, RANKS.get(slot, RANK), f"{folder}/{part}.json")
     data = {"_about": __doc__.strip().splitlines()[0] + " Built by tools/gear_templates.py from the private market pool; "
                       "item lines, base, item level, quality, league and date only - no seller.",
-            "server": "intl", "league": "Covens", "date": "2026-11-28", "price_cap": "10 chaos", "rank": RANK,
+            "server": "intl", "league": "Covens", "date": "2026-11-28/29", "price_cap": "10 chaos", "rank": RANK,
             "rule": "Each pool is the 10 best listings under 10 chaos, scored life + elemental resistance (+ the slot's key mod); "
-                    "the generator wears the 5th (Ring 2 the 6th).",
+                    "the generator wears the 5th (Ring 2 the 6th; a pool with fewer listings its last).",
             "slots": slots}
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)

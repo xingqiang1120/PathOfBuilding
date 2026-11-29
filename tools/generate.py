@@ -124,18 +124,37 @@ FOCUS = {"damage": 0.5, "balanced": 1.0, "defence": 2.0}
 #     replaced gem's level, so the support retune put Awakened Empower / Awakened Added Chaos Damage / Awakened Brutality
 #     ... in at level 20 (Awakened Empower 20 = +19 levels to the main skill). Now a new gem starts at its natural
 #     maximum. Every version since the support retune was inflated by this; v28 is the honest baseline.
-GENERATOR_VERSION = 28
+# 29: resistance overcap (the user, 2026-11-28: v26 builds sat at 100-250% over the cap on fire / cold / lightning and
+#     58-75 chaos, because all eight market slots were "life + the most resistance" and the fill could only swap
+#     accessories). The gear fill now covers all eight rare slots, and round D of the market pool adds "one resistance
+#     line fewer" groups: body armour with chaos resistance or a high local defence (armour / evasion / energy shield),
+#     helmet / gloves / boots with chaos resistance, gloves with attack speed, belt with elemental damage with attacks.
+#     The cap penalty is unchanged, so PoB trades the surplus for chaos resistance, life, defence or damage. Resistance
+#     over 75% may count a little (map mods, curses and exposure take some back; players keep 20-30%): OVERCAP_VALUE a
+#     point up to OVERCAP_CAP over the cap (POB_OVERCAP_CAP; measured at 0 / 15 / 30: the choices did not move, so the default is 0). The fill
+#     tries every listing of a group (all 10 candidates), not only the worn rank: the pools are ranked by life + resistance,
+#     not by what PoB makes of them, and the picks landed on #1, #6 and #10 (measured on Fireball and Cyclone: score
+#     +0.2 / +0.3, DPS +14%, a third more PoB calculations). POB_FILL_CANDIDATES=rank keeps the v26-v28 way.
+GENERATOR_VERSION = 29
 # Results of older versions from STILL_VALID_FROM on still count as done in self-play, except for the skills a later
 # version changed (changed_since_valid). Version 9 only changed minion skills (the minion's skill is now chosen),
 # unarmed attacks (empty main hand) and spells that need a staff.
-STILL_VALID_FROM = 28
+STILL_VALID_FROM = 29
 # v27 socket / key budget
 SOCKET_SLOTS = ("Body Armour", "Helmet", "Gloves", "Boots", "Weapon 1", "Weapon 2")
 KEYS_TOTAL = 8  # mouse 3 + QWERT
 MOVEMENT_GEMS = ["Flame Dash", "Second Wind"]  # reserved: 2 linked sockets and 1 key, placed disabled (PoB does not calculate it)
 MOVEMENT_KEYS = 1
 SOCKET_FILL_ORDER = ("Helmet", "Gloves", "Boots", "Weapon 1", "Weapon 2", "Body Armour")
-FILL_SLOTS = ("Ring 1", "Ring 2", "Amulet", "Belt")  # v26 gear fill: the slots with more than one market group
+FILL_SLOTS = ("Body Armour", "Helmet", "Gloves", "Boots", "Ring 1", "Ring 2", "Amulet", "Belt")  # v28: every rare slot with market groups
+# v28: resistance over the 75% cap counts OVERCAP_VALUE a point, up to OVERCAP_CAP points over (0 = overcap is worth
+# nothing). 0.002 a point: 30 points over on one element are worth 0.06, about two thirds of a 10% DPS node.
+OVERCAP_CAP = float(os.environ.get("POB_OVERCAP_CAP", "0"))
+# v29: the gear fill tries every listing of a group (its 10 candidates), not only the worn rank; the listing with one
+# resistance line fewer and more life or damage then wins on its own (POB_FILL_CANDIDATES=rank: only the worn rank)
+FILL_ALL_CANDIDATES = os.environ.get("POB_FILL_CANDIDATES", "all") == "all"
+OVERCAP_VALUE = 0.002
+RESISTS = ("FireResist", "ColdResist", "LightningResist", "ChaosResist")  # PoB's values are capped; <res>OverCap is the surplus
 
 
 def changed_since_valid(skill, info):
@@ -202,6 +221,24 @@ def market_item(slot, group, avoid=None, choices=None):
             choices[slot] = (pick["rank"], pick["name"], line_total(pick["text"], avoid), line_total(g["text"], avoid))
         return pick["text"]
     return g["text"]
+
+
+def fill_pick(slot, label):
+    """{group, rank, of, name, price_chaos} of a gear fill label 'group' or 'group #rank' (v29 report: which listing, what price)."""
+    group, _, rank = label.partition(" #")
+    g = GEAR_TEMPLATES["slots"].get(slot, {}).get(group)
+    if not g:
+        return None
+    c = next((c for c in g["candidates"] if str(c["rank"]) == rank), None) if rank else g
+    if not c:
+        return None
+    return {"group": group, "rank": c["rank"], "of": c.get("of", len(g["candidates"])), "name": c["name"], "price_chaos": c.get("price_chaos")}
+
+
+def resists(m):
+    """{FireResist, ..., FireResistOverCap, ...} of a metrics dict: PoB's resistances are capped (75 or the raised maximum),
+    the OverCap values are the surplus above the cap (v28 report: overcap before / after)."""
+    return {k: m.get(k) for r in RESISTS for k in (r, r + "OverCap")}
 
 
 ATTR_LINE = re.compile(r"^\+(\d+) to (Strength|Dexterity|Intelligence|all Attributes|(?:Strength|Dexterity|Intelligence) and (?:Strength|Dexterity|Intelligence))$")
@@ -694,6 +731,7 @@ class Generator:
         for res in ("FireResist", "ColdResist", "LightningResist"):
             if res not in ignored and not self.resists_later:
                 p += max(0, 75 - (m.get(res) or 0)) * 0.05
+                p -= min(m.get(res + "OverCap") or 0, OVERCAP_CAP) * OVERCAP_VALUE  # v28: a little value over the cap
         # chaos: softer than the elements (real builds 55-85%, gear rarely has room); none when immune (Chaos Inoculation,
         # ChaosMaximumHitTaken is nil). Below CHAOS_FLOOR it is hard, like the elements, and like them it waits for the
         # tree while supports are chosen (resists_later); a profile may list ChaosResist in ignoreResistPenalty
@@ -1491,12 +1529,14 @@ class Generator:
             if not worn:
                 continue
             enchants = [x[len("{enchant}"):] for x in worn.splitlines() if x.startswith("{enchant}")]
-            for group in GEAR_TEMPLATES["slots"][slot]:
-                raw = market_item(slot, group, avoid)
-                for line in enchants:  # the amulet's anoint moves with the slot
-                    raw = with_enchant(raw, line)
-                if raw != worn:
-                    out.append((slot, group, [{"type": "item_equip", "slot": slot, "raw": raw}]))
+            for group, g in GEAR_TEMPLATES["slots"][slot].items():
+                options = ([(f"{group} #{c['rank']}", c["text"]) for c in g["candidates"]] if FILL_ALL_CANDIDATES and not avoid
+                           else [(group, market_item(slot, group, avoid))])
+                for label, raw in options:
+                    for line in enchants:  # the amulet's anoint and the helmet enchant move with the slot
+                        raw = with_enchant(raw, line)
+                    if raw != worn:
+                        out.append((slot, label, [{"type": "item_equip", "slot": slot, "raw": raw}]))
         return out
 
     def fill_gear(self):
@@ -1514,7 +1554,8 @@ class Generator:
             move, metrics, _ = found
             slot, group, _ = cands[[c[2] for c in cands].index(move)]
             changed[slot] = group
-            self.accept("gear fill", move, metrics, f"gear fill: {slot} -> {group}")
+            pick = fill_pick(slot, group)
+            self.accept("gear fill", move, metrics, f"gear fill: {slot} -> {group}" + (f" ({pick['name']}, {pick['price_chaos']:g}c)" if pick else ""))
 
     def fill_and_swap(self):
         """The final tree swap without a gear change (path A) and after the gear fill (path B); the higher score is kept.
@@ -1526,7 +1567,8 @@ class Generator:
         changed = self.fill_gear()
         if not changed:
             self.state, self.current, self.history = plain[1], plain[2], plain[3]
-            self.gear_fill = {"tried": self.fill_candidates() != [], "changed": {}, "kept": "plain", "score_plain": plain[0], "score_fill": None}
+            self.gear_fill = {"tried": self.fill_candidates() != [], "changed": {}, "kept": "plain", "score_plain": plain[0], "score_fill": None,
+                              "resists_plain": resists(plain[2]), "resists_fill": None, "overcap_cap": OVERCAP_CAP}
             return
         self.retune_tree(fresh=True)
         fill = (self.score(self.current), list(self.state), self.current, list(self.history))
@@ -1534,7 +1576,10 @@ class Generator:
         attrs = lambda m, st: {a: round((m.get(a) or 0) - gear_attributes(st)[a]) for a in ("Str", "Dex", "Int")}  # from tree + base
         self.gear_fill = {"tried": True, "changed": changed, "kept": kept, "score_plain": plain[0], "score_fill": fill[0],
                           "tree_attributes_plain": attrs(plain[2], plain[1]), "tree_attributes_fill": attrs(fill[2], fill[1]),
-                          "dps_plain": self.dps(plain[2]), "dps_fill": self.dps(fill[2])}
+                          "dps_plain": self.dps(plain[2]), "dps_fill": self.dps(fill[2]),
+                          "resists_plain": resists(plain[2]), "resists_fill": resists(fill[2]), "overcap_cap": OVERCAP_CAP,
+                          "life_plain": pool(plain[2]), "life_fill": pool(fill[2]),
+                          "picks": {s: fill_pick(s, g) for s, g in changed.items()}, "all_candidates": FILL_ALL_CANDIDATES}
         if kept == "plain":
             self.state, self.current, self.history = plain[1], plain[2], plain[3]
         log(f"  [gear fill] {', '.join(f'{s} -> {g}' for s, g in changed.items())}: score {plain[0]:.3f} without, {fill[0]:.3f} with "
@@ -1561,8 +1606,9 @@ class Generator:
             f"Generated {datetime.date.today()} by tools/generate.py: {self.skill}, {self.ascendancy}, focus {self.focus}.",
             f"Market rare gear: per slot and base type the 5th-best listing under 10 chaos on the official trade site "
             f"({GEAR_TEMPLATES['server']}, {GEAR_TEMPLATES['league']}, {GEAR_TEMPLATES['date']}; tools/data/gear_templates.json) - "
-            "helmet, gloves and rings from the accuracy pool, boots with movement speed, no attribute lines. The shield and the "
-            "weapon are still template rares (T2-T3 rolls, at most 3 prefixes and 3 suffixes)."
+            "helmet, gloves and rings from the accuracy pool, boots with movement speed, no attribute lines to start with; the gear "
+            "fill (v29) may swap any of the eight rare slots to any listing of another market group. The shield and the weapon are still template "
+            "rares (T2-T3 rolls, at most 3 prefixes and 3 suffixes)."
             + (f" Archetype {ARCHETYPES[self.archetype]}." if self.archetype else ""),
             "Curses, marks and exposure count as always applied (how they are applied is not modelled).",
             (f"Built around {self.around}: " + " ".join(self.profile.get("why", [])) +
@@ -1607,16 +1653,22 @@ class Generator:
     def gear_fill_note(self):
         g = getattr(self, "gear_fill", None)
         if not g:
-            return "Gear fill (v26) did not run."
+            return "Gear fill (v29) did not run."
+        over = (f" Resistance over 75% counts {OVERCAP_VALUE} a point up to {OVERCAP_CAP:g} over." if OVERCAP_CAP > 0
+                else " Resistance over 75% is worth nothing in the score.")
         if not g["changed"]:
-            return ("Gear fill (v26): the accessory slots tried every market group of their slot; no swap scored higher, so the "
-                    "starting items stay." if g["tried"] else "Gear fill (v26): no accessory slot was free to swap (profile or uniques).")
+            return ("Gear fill (v29): all eight rare slots tried every listing of every market group of their slot (round D adds "
+                    "groups with one resistance line fewer); no swap scored higher, so the starting items stay." + over if g["tried"]
+                    else "Gear fill (v29): no rare slot was free to swap (profile or uniques)." + over)
         swaps = ", ".join(f"{s} -> {grp}" for s, grp in g["changed"].items())
         ta, tb = g["tree_attributes_plain"], g["tree_attributes_fill"]
-        return (f"Gear fill (v26): {swaps}; after the final tree swap the build scored {g['score_fill']:.3f} with the swaps and "
+        rp, rf = g["resists_plain"], g["resists_fill"]
+        return (f"Gear fill (v29): {swaps}; after the final tree swap the build scored {g['score_fill']:.3f} with the swaps and "
                 f"{g['score_plain']:.3f} without, so the {'swapped' if g['kept'] == 'fill' else 'original'} items are worn. "
-                f"Attributes from tree and base, without -> with: Str {ta['Str']} -> {tb['Str']}, Dex {ta['Dex']} -> {tb['Dex']}, "
-                f"Int {ta['Int']} -> {tb['Int']}.")
+                f"Resistance over the cap fire / cold / lightning without -> with: {rp.get('FireResistOverCap') or 0:g} / {rp.get('ColdResistOverCap') or 0:g} / "
+                f"{rp.get('LightningResistOverCap') or 0:g} -> {rf.get('FireResistOverCap') or 0:g} / {rf.get('ColdResistOverCap') or 0:g} / "
+                f"{rf.get('LightningResistOverCap') or 0:g}; chaos {rp['ChaosResist']} -> {rf['ChaosResist']}. Attributes from tree and base: Str {ta['Str']} -> {tb['Str']}, Dex {ta['Dex']} -> {tb['Dex']}, "
+                f"Int {ta['Int']} -> {tb['Int']}." + over)
 
     def report(self, final):
         m = final
@@ -1657,6 +1709,25 @@ class Generator:
             if s["blocked"]:
                 lines += ["", "Kept out by the budget (the best blocked skill of each step and the score it would have added; a swap "
                           "for a placed skill was still tried):", ""] + [f"- {b['step']}: {b['skill']} +{b['gain']:.3f} ({b['reason']} full)" for b in s["blocked"]]
+        gf = getattr(self, "gear_fill", None)
+        if gf and gf.get("resists_plain"):
+            rp, rf = gf["resists_plain"], gf.get("resists_fill") or gf["resists_plain"]
+            over = lambda r: {k: (r.get(k + "OverCap") or 0) for k in RESISTS}
+            op, of = over(rp), over(rf)
+            lines += ["", "## Gear fill (v29)", "",
+                      ("Swaps: " + ", ".join(f"{s} -> {grp}" for s, grp in gf["changed"].items()) + f"; kept: {gf['kept']}."
+                       if gf["changed"] else "No slot swapped its market group (nothing scored higher)."),
+                      f"Resistance over 75% {'counts ' + str(OVERCAP_VALUE) + ' a point up to ' + format(OVERCAP_CAP, 'g') + ' over' if OVERCAP_CAP > 0 else 'is worth nothing'} in the score.", "",
+                      "| | Fire | Cold | Lightning | Chaos |", "|---|---|---|---|---|",
+                      f"| Without the fill: resistance (over the cap) | {rp['FireResist']} (+{op['FireResist']:g}) | {rp['ColdResist']} (+{op['ColdResist']:g}) | "
+                      f"{rp['LightningResist']} (+{op['LightningResist']:g}) | {rp['ChaosResist']} (+{op['ChaosResist']:g}) |",
+                      f"| With the fill: resistance (over the cap) | {rf['FireResist']} (+{of['FireResist']:g}) | {rf['ColdResist']} (+{of['ColdResist']:g}) | "
+                      f"{rf['LightningResist']} (+{of['LightningResist']:g}) | {rf['ChaosResist']} (+{of['ChaosResist']:g}) |"]
+            picks = {s: p for s, p in (gf.get("picks") or {}).items() if p}
+            if picks:
+                lines += ["", "Every listing of every group was tried (not only the worn rank); the listing chosen per slot:", "",
+                          "| Slot | Group | Listing | Price |", "|---|---|---|---|"]
+                lines += [f"| {s} | {p['group']} | #{p['rank']} of {p['of']}: {p['name']} | {p['price_chaos']:g}c |" for s, p in picks.items()]
         lines += ["", "## Assumptions", "", *[f"- {n}" for n in self.notes().splitlines()[1:]],
                   "- Enemy: pinnacle boss (Config). Condition values PoB leaves at 0 are inferred (pob_scenarios explains them).",
                   "- The search is greedy: it finds a good build, not a proven best one."]

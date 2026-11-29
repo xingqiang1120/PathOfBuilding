@@ -993,7 +993,9 @@ class Generator:
             missing = [n for n in ([name] + list(getattr(self, "support_pool", []))) if n not in maxes]
             if missing:
                 maxes.update(WORKER.call("gem_levels", dict(self.params(), names=missing)))
-            natural = maxes.get(name) or 20
+            info = maxes.get(name) or {"max": 20, "support": True}
+            # only support gems can be drop-only; an active gem with a low natural maximum (Blood and Sand 6) is still sold
+            natural = info["max"] if info["support"] and info["max"] else 20
             p = gem_prices.plan(GEM_PRICES, name, natural, GEM_CAP)
             plans[name] = p
             if p is None:

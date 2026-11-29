@@ -774,7 +774,8 @@ function methods.gem_levels(p)
 	local out = { }
 	for _, name in ipairs(p.names or { }) do
 		local _, gemData = build.skillsTab:FindSkillGem(name)
-		out[name] = gemData and (gemData.naturalMaxLevel or 20) or 0
+		out[name] = gemData and { max = gemData.naturalMaxLevel or 20, support = (gemData.tags and gemData.tags.support) and true or false }
+			or { max = 0, support = false }
 	end
 	return out
 end

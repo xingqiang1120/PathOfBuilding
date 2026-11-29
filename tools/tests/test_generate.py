@@ -431,8 +431,10 @@ class GenerateTest(unittest.TestCase):
         self.assertIn("over the cap", g.gem_excluded["Awakened Empower"])
         self.assertIsNone(g.gem_plan("Awakened Multistrike"))
         self.assertEqual(g.gem_excluded["Awakened Multistrike"], "no price known")
-        self.assertLess(g.gem_max["Awakened Empower"], 20)
-        self.assertEqual(g.gem_max["Melee Physical Damage"], 20)
+        self.assertLess(g.gem_max["Awakened Empower"]["max"], 20)
+        self.assertEqual(g.gem_max["Melee Physical Damage"], {"max": 20, "support": True})
+        self.assertEqual(g.gem_plan("Blood and Sand")["kind"], "vendor")  # an active gem with a low natural maximum is still sold
+        self.assertEqual(g.gem_plan("Hatred"), {"kind": "vendor", "level": 20, "chaos": 0.0})
         g.state = [{"type": "item_equip", "slot": s, "raw": raw} for s, raw in generate.armour_set("Str")[0].items()]
         g.refresh_support_pool()
         self.assertIn("Melee Physical Damage", g.support_pool)

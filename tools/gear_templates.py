@@ -63,7 +63,8 @@ def pob_text(it):
     implicit = [m["text"] for m in it["mods"] if m["type"] == "implicit"]
     enchant = ["{enchant}" + m["text"] for m in it["mods"] if m["type"] == "enchant"]
     explicit = [PREFIX.get(m["type"], "") + m["text"] for m in it["mods"] if m["type"] in ("explicit", "crafted", "fractured")]
-    lines = ["Rarity: RARE", it["name"], it["base"]]
+    # a magic item has one header line (its name holds the base): PoB reads the base from a MAGIC item's name
+    lines = ["Rarity: RARE", it["name"], it["base"]] if it.get("base") else ["Rarity: MAGIC", it["name"]]
     if it.get("quality"):
         lines.append(f"Quality: {it['quality']}")
     lines += [f"Item Level: {it['item_level']}", f"Implicits: {len(implicit) + len(enchant)}", *enchant, *implicit, *explicit]

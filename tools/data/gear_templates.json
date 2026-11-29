@@ -2,10 +2,10 @@
  "_about": "Market gear templates for the generator (v24): tools/data/gear_templates.json. Built by tools/gear_templates.py from the private market pool; item lines, base, item level, quality, league and date only - no seller.",
  "server": "intl",
  "league": "Covens",
- "date": "2026-11-28",
+ "date": "2026-11-28/29",
  "price_cap": "10 chaos",
  "rank": 5,
- "rule": "Each pool is the 10 best listings under 10 chaos, scored life + elemental resistance (+ the slot's key mod); the generator wears the 5th (Ring 2 the 6th).",
+ "rule": "Each pool is the 10 best listings under 10 chaos, scored life + elemental resistance (+ the slot's key mod); the generator wears the 5th (Ring 2 the 6th; a pool with fewer listings its last).",
  "slots": {
   "Body Armour": {
    "armour": {
@@ -1405,6 +1405,2054 @@
       "rank": 10,
       "of": 10,
       "text": "Rarity: RARE\nHavoc Shell\nNightweave Robe\nQuality: 26\nItem Level: 85\nImplicits: 0\n+85 to maximum Energy Shield\n+167 to maximum Life\n+47% to Fire Resistance\n+47% to Cold Resistance\n+43% to Lightning Resistance\nReflects 42 Physical Damage to Melee Attackers"
+     }
+    ]
+   },
+   "chaos_res": {
+    "name": "Behemoth Carapace",
+    "base": "Lacquered Garb",
+    "item_level": 82,
+    "quality": 0,
+    "mods": [
+     {
+      "type": "explicit",
+      "text": "+163 to maximum Life"
+     },
+     {
+      "type": "explicit",
+      "text": "+41% to Cold Resistance"
+     },
+     {
+      "type": "explicit",
+      "text": "+36% to Lightning Resistance"
+     },
+     {
+      "type": "explicit",
+      "text": "+31% to Chaos Resistance"
+     }
+    ],
+    "pseudo": {
+     "life": 163.0,
+     "ele_res": 77.0,
+     "chaos_res": 31.0,
+     "movement_speed": 0.0,
+     "attack_speed": 0,
+     "ele_attack": 0.0
+    },
+    "defence_shown": {
+     "Evasion Rating": 289.0,
+     "Energy Shield": 60.0
+    },
+    "price_chaos": 4.0,
+    "rank": 5,
+    "of": 10,
+    "text": "Rarity: RARE\nBehemoth Carapace\nLacquered Garb\nItem Level: 82\nImplicits: 0\n+163 to maximum Life\n+41% to Cold Resistance\n+36% to Lightning Resistance\n+31% to Chaos Resistance",
+    "thresholds": {
+     "pseudo_total_life": 90,
+     "pseudo_total_elemental_resistance": 60,
+     "pseudo_total_chaos_resistance": 25
+    },
+    "key_mod": "chaos_res",
+    "from": "2026-11-29-rD/chest.json",
+    "candidates": [
+     {
+      "name": "Armageddon Suit",
+      "base": "Colosseum Plate",
+      "item_level": 76,
+      "quality": 20,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+155 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+43% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+38% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+29% to Chaos Resistance"
+       },
+       {
+        "type": "crafted",
+        "text": "20% increased Armour"
+       },
+       {
+        "type": "crafted",
+        "text": "+19 to maximum Life"
+       }
+      ],
+      "pseudo": {
+       "life": 174.0,
+       "ele_res": 81.0,
+       "chaos_res": 29.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 734.0
+      },
+      "price_chaos": 10.0,
+      "rank": 1,
+      "of": 10,
+      "text": "Rarity: RARE\nArmageddon Suit\nColosseum Plate\nQuality: 20\nItem Level: 76\nImplicits: 0\n+155 to maximum Life\n+43% to Cold Resistance\n+38% to Lightning Resistance\n+29% to Chaos Resistance\n{crafted}20% increased Armour\n{crafted}+19 to maximum Life"
+     },
+     {
+      "name": "Sorrow Mantle",
+      "base": "Triumphant Lamellar",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "78% increased Armour and Evasion"
+       },
+       {
+        "type": "explicit",
+        "text": "+170 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+45% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+36% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+26% to Chaos Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 170.0,
+       "ele_res": 81.0,
+       "chaos_res": 26.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 732.0,
+       "Evasion Rating": 918.0
+      },
+      "price_chaos": 8.0,
+      "rank": 2,
+      "of": 10,
+      "text": "Rarity: RARE\nSorrow Mantle\nTriumphant Lamellar\nItem Level: 85\nImplicits: 0\n78% increased Armour and Evasion\n+170 to maximum Life\n+45% to Fire Resistance\n+36% to Cold Resistance\n+26% to Chaos Resistance"
+     },
+     {
+      "name": "Blight Shroud",
+      "base": "Torturer Garb",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+158 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "38% increased Evasion and Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+58 to maximum Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+163 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+42% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+43% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+26% to Chaos Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "15% increased Stun and Block Recovery"
+       }
+      ],
+      "pseudo": {
+       "life": 163.0,
+       "ele_res": 85.0,
+       "chaos_res": 26.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 1100.0,
+       "Energy Shield": 257.0
+      },
+      "price_chaos": 10.0,
+      "rank": 3,
+      "of": 10,
+      "text": "Rarity: RARE\nBlight Shroud\nTorturer Garb\nItem Level: 85\nImplicits: 0\n+158 to Evasion Rating\n38% increased Evasion and Energy Shield\n+58 to maximum Energy Shield\n+163 to maximum Life\n+42% to Fire Resistance\n+43% to Lightning Resistance\n+26% to Chaos Resistance\n15% increased Stun and Block Recovery"
+     },
+     {
+      "name": "Grim Salvation",
+      "base": "Syndicate's Garb",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "33% increased Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+157 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+45% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+43% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+26% to Chaos Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "15% increased Stun and Block Recovery"
+       }
+      ],
+      "pseudo": {
+       "life": 157.0,
+       "ele_res": 88.0,
+       "chaos_res": 26.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 1750.0
+      },
+      "price_chaos": 10.0,
+      "rank": 4,
+      "of": 10,
+      "text": "Rarity: RARE\nGrim Salvation\nSyndicate's Garb\nItem Level: 85\nImplicits: 0\n33% increased Evasion Rating\n+157 to maximum Life\n+45% to Cold Resistance\n+43% to Lightning Resistance\n+26% to Chaos Resistance\n15% increased Stun and Block Recovery"
+     },
+     {
+      "name": "Behemoth Carapace",
+      "base": "Lacquered Garb",
+      "item_level": 82,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+163 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+41% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+36% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+31% to Chaos Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 163.0,
+       "ele_res": 77.0,
+       "chaos_res": 31.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 289.0,
+       "Energy Shield": 60.0
+      },
+      "price_chaos": 4.0,
+      "rank": 5,
+      "of": 10,
+      "text": "Rarity: RARE\nBehemoth Carapace\nLacquered Garb\nItem Level: 82\nImplicits: 0\n+163 to maximum Life\n+41% to Cold Resistance\n+36% to Lightning Resistance\n+31% to Chaos Resistance"
+     },
+     {
+      "name": "Dire Shell",
+      "base": "General's Brigandine",
+      "item_level": 83,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "28% increased Armour and Evasion"
+       },
+       {
+        "type": "explicit",
+        "text": "+158 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+42% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+27% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+30% to Chaos Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "12% increased Stun and Block Recovery"
+       },
+       {
+        "type": "crafted",
+        "text": "50% increased Armour and Evasion"
+       }
+      ],
+      "pseudo": {
+       "life": 158.0,
+       "ele_res": 69.0,
+       "chaos_res": 30.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 828.0,
+       "Evasion Rating": 828.0
+      },
+      "price_chaos": 10.0,
+      "rank": 6,
+      "of": 10,
+      "text": "Rarity: RARE\nDire Shell\nGeneral's Brigandine\nItem Level: 83\nImplicits: 0\n28% increased Armour and Evasion\n+158 to maximum Life\n+42% to Fire Resistance\n+27% to Cold Resistance\n+30% to Chaos Resistance\n12% increased Stun and Block Recovery\n{crafted}50% increased Armour and Evasion"
+     },
+     {
+      "name": "Golem Shell",
+      "base": "Astral Plate",
+      "item_level": 87,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "+10% to all Elemental Resistances"
+       },
+       {
+        "type": "explicit",
+        "text": "+144 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "Regenerate 92.2 Life per second"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+32% to Chaos Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 144.0,
+       "ele_res": 77.0,
+       "chaos_res": 32.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 782.0
+      },
+      "price_chaos": 10.0,
+      "rank": 7,
+      "of": 10,
+      "text": "Rarity: RARE\nGolem Shell\nAstral Plate\nItem Level: 87\nImplicits: 1\n+10% to all Elemental Resistances\n+144 to maximum Life\nRegenerate 92.2 Life per second\n+47% to Cold Resistance\n+32% to Chaos Resistance"
+     },
+     {
+      "name": "Doom Pelt",
+      "base": "Astral Plate",
+      "item_level": 78,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "+8% to all Elemental Resistances"
+       },
+       {
+        "type": "explicit",
+        "text": "+390 to Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+155 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+45% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+28% to Chaos Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 155.0,
+       "ele_res": 69.0,
+       "chaos_res": 28.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 1170.0
+      },
+      "price_chaos": 10.0,
+      "rank": 8,
+      "of": 10,
+      "text": "Rarity: RARE\nDoom Pelt\nAstral Plate\nItem Level: 78\nImplicits: 1\n+8% to all Elemental Resistances\n+390 to Armour\n+155 to maximum Life\n+45% to Cold Resistance\n+28% to Chaos Resistance"
+     },
+     {
+      "name": "Viper Pelt",
+      "base": "Dragonscale Doublet",
+      "item_level": 77,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+178 to Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+160 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+129 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+44% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+45% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+29% to Chaos Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 129.0,
+       "ele_res": 89.0,
+       "chaos_res": 29.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 529.0,
+       "Evasion Rating": 511.0
+      },
+      "price_chaos": 10.0,
+      "rank": 9,
+      "of": 10,
+      "text": "Rarity: RARE\nViper Pelt\nDragonscale Doublet\nItem Level: 77\nImplicits: 0\n+178 to Armour\n+160 to Evasion Rating\n+129 to maximum Life\n+44% to Fire Resistance\n+45% to Cold Resistance\n+29% to Chaos Resistance"
+     },
+     {
+      "name": "Foe Keep",
+      "base": "Conquest Chainmail",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "37% increased Armour and Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+130 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+54 to maximum Mana"
+       },
+       {
+        "type": "explicit",
+        "text": "+39% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+48% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+27% to Chaos Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "14% increased Stun and Block Recovery"
+       }
+      ],
+      "pseudo": {
+       "life": 130.0,
+       "ele_res": 87.0,
+       "chaos_res": 27.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 586.0,
+       "Energy Shield": 121.0
+      },
+      "price_chaos": 2.0,
+      "rank": 10,
+      "of": 10,
+      "text": "Rarity: RARE\nFoe Keep\nConquest Chainmail\nItem Level: 85\nImplicits: 0\n37% increased Armour and Energy Shield\n+130 to maximum Life\n+54 to maximum Mana\n+39% to Cold Resistance\n+48% to Lightning Resistance\n+27% to Chaos Resistance\n14% increased Stun and Block Recovery"
+     }
+    ]
+   },
+   "high_armour": {
+    "name": "Beast Cloak",
+    "base": "Titan Plate",
+    "item_level": 85,
+    "quality": 0,
+    "mods": [
+     {
+      "type": "explicit",
+      "text": "+55 to Strength"
+     },
+     {
+      "type": "explicit",
+      "text": "86% increased Armour"
+     },
+     {
+      "type": "explicit",
+      "text": "+173 to maximum Life"
+     },
+     {
+      "type": "explicit",
+      "text": "+47% to Cold Resistance"
+     },
+     {
+      "type": "explicit",
+      "text": "+48% to Lightning Resistance"
+     }
+    ],
+    "pseudo": {
+     "life": 200.5,
+     "ele_res": 95.0,
+     "chaos_res": 0,
+     "movement_speed": 0.0,
+     "attack_speed": 0,
+     "ele_attack": 0.0
+    },
+    "defence_shown": {
+     "Armour": 1838.0
+    },
+    "price_chaos": 10.0,
+    "rank": 5,
+    "of": 10,
+    "text": "Rarity: RARE\nBeast Cloak\nTitan Plate\nItem Level: 85\nImplicits: 0\n+55 to Strength\n86% increased Armour\n+173 to maximum Life\n+47% to Cold Resistance\n+48% to Lightning Resistance",
+    "thresholds": {
+     "pseudo_total_life": 90,
+     "pseudo_total_elemental_resistance": 60,
+     "armour_min": 1800
+    },
+    "key_mod": "high_armour",
+    "from": "2026-11-29-rD/chest.json",
+    "candidates": [
+     {
+      "name": "Blight Jack",
+      "base": "Royal Plate",
+      "item_level": 86,
+      "quality": 16,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+51 to Strength"
+       },
+       {
+        "type": "explicit",
+        "text": "+94 to Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "99% increased Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+213 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+43% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Cold Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 238.5,
+       "ele_res": 90.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 3026.0
+      },
+      "price_chaos": 10.0,
+      "rank": 1,
+      "of": 10,
+      "text": "Rarity: RARE\nBlight Jack\nRoyal Plate\nQuality: 16\nItem Level: 86\nImplicits: 0\n+51 to Strength\n+94 to Armour\n99% increased Armour\n+213 to maximum Life\n+43% to Fire Resistance\n+47% to Cold Resistance"
+     },
+     {
+      "name": "Horror Pelt",
+      "base": "Royal Plate",
+      "item_level": 86,
+      "quality": 20,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+246 to Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "99% increased Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+155 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "Regenerate 98.3 Life per second"
+       },
+       {
+        "type": "explicit",
+        "text": "+37% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+33% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 155.0,
+       "ele_res": 70.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 3699.0
+      },
+      "price_chaos": 5.0,
+      "rank": 2,
+      "of": 10,
+      "text": "Rarity: RARE\nHorror Pelt\nRoyal Plate\nQuality: 20\nItem Level: 86\nImplicits: 0\n+246 to Armour\n99% increased Armour\n+155 to maximum Life\nRegenerate 98.3 Life per second\n+37% to Cold Resistance\n+33% to Lightning Resistance"
+     },
+     {
+      "name": "Plague Pelt",
+      "base": "Titan Plate",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+53 to Strength"
+       },
+       {
+        "type": "explicit",
+        "text": "+244 to Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "99% increased Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+164 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+44% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+46% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 190.5,
+       "ele_res": 90.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 2316.0
+      },
+      "price_chaos": 6.0,
+      "rank": 3,
+      "of": 10,
+      "text": "Rarity: RARE\nPlague Pelt\nTitan Plate\nItem Level: 85\nImplicits: 0\n+53 to Strength\n+244 to Armour\n99% increased Armour\n+164 to maximum Life\n+44% to Fire Resistance\n+46% to Lightning Resistance"
+     },
+     {
+      "name": "Phoenix Veil",
+      "base": "Legion Plate",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "+15% to all Elemental Resistances"
+       },
+       {
+        "type": "explicit",
+        "text": "134% increased Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+144 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+46% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "15% increased Stun and Block Recovery"
+       }
+      ],
+      "pseudo": {
+       "life": 144.0,
+       "ele_res": 91.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 2532.0
+      },
+      "price_chaos": 8.0,
+      "rank": 4,
+      "of": 10,
+      "text": "Rarity: RARE\nPhoenix Veil\nLegion Plate\nItem Level: 85\nImplicits: 1\n+15% to all Elemental Resistances\n134% increased Armour\n+144 to maximum Life\n+46% to Fire Resistance\n15% increased Stun and Block Recovery"
+     },
+     {
+      "name": "Beast Cloak",
+      "base": "Titan Plate",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+55 to Strength"
+       },
+       {
+        "type": "explicit",
+        "text": "86% increased Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+173 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+48% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 200.5,
+       "ele_res": 95.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 1838.0
+      },
+      "price_chaos": 10.0,
+      "rank": 5,
+      "of": 10,
+      "text": "Rarity: RARE\nBeast Cloak\nTitan Plate\nItem Level: 85\nImplicits: 0\n+55 to Strength\n86% increased Armour\n+173 to maximum Life\n+47% to Cold Resistance\n+48% to Lightning Resistance"
+     },
+     {
+      "name": "Demon Veil",
+      "base": "Legion Plate",
+      "item_level": 78,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+80 to Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "82% increased Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+188 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+36% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+43% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "6% additional Physical Damage Reduction"
+       }
+      ],
+      "pseudo": {
+       "life": 188.0,
+       "ele_res": 79.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 2007.0
+      },
+      "price_chaos": 10.0,
+      "rank": 6,
+      "of": 10,
+      "text": "Rarity: RARE\nDemon Veil\nLegion Plate\nItem Level: 78\nImplicits: 0\n+80 to Armour\n82% increased Armour\n+188 to maximum Life\n+36% to Fire Resistance\n+43% to Cold Resistance\n6% additional Physical Damage Reduction"
+     },
+     {
+      "name": "Glyph Salvation",
+      "base": "Glorious Plate",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+320 to Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "100% increased Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+135 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "12% increased Life Recovery rate"
+       },
+       {
+        "type": "explicit",
+        "text": "+18% to all Elemental Resistances"
+       },
+       {
+        "type": "explicit",
+        "text": "+44% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 135.0,
+       "ele_res": 98.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 2222.0
+      },
+      "price_chaos": 10.0,
+      "rank": 7,
+      "of": 10,
+      "text": "Rarity: RARE\nGlyph Salvation\nGlorious Plate\nItem Level: 85\nImplicits: 0\n+320 to Armour\n100% increased Armour\n+135 to maximum Life\n12% increased Life Recovery rate\n+18% to all Elemental Resistances\n+44% to Lightning Resistance"
+     },
+     {
+      "name": "Honour Shell",
+      "base": "Royal Plate",
+      "item_level": 86,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+474 to Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+178 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "Regenerate 143.3 Life per second"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+45% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 178.0,
+       "ele_res": 92.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 1811.0
+      },
+      "price_chaos": 5.0,
+      "rank": 8,
+      "of": 10,
+      "text": "Rarity: RARE\nHonour Shell\nRoyal Plate\nItem Level: 86\nImplicits: 0\n+474 to Armour\n+178 to maximum Life\nRegenerate 143.3 Life per second\n+47% to Fire Resistance\n+45% to Lightning Resistance"
+     },
+     {
+      "name": "Onslaught Shroud",
+      "base": "Legion Plate",
+      "item_level": 86,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+520 to Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+194 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "Regenerate 174.2 Life per second"
+       },
+       {
+        "type": "explicit",
+        "text": "+48% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 194.0,
+       "ele_res": 95.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 1592.0
+      },
+      "price_chaos": 1.0,
+      "rank": 9,
+      "of": 10,
+      "text": "Rarity: RARE\nOnslaught Shroud\nLegion Plate\nItem Level: 86\nImplicits: 0\n+520 to Armour\n+194 to maximum Life\nRegenerate 174.2 Life per second\n+48% to Fire Resistance\n+47% to Lightning Resistance"
+     },
+     {
+      "name": "Torment Skin",
+      "base": "Legion Plate",
+      "item_level": 84,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "97% increased Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+148 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+43% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+44% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "Reflects 36 Physical Damage to Melee Attackers"
+       }
+      ],
+      "pseudo": {
+       "life": 148.0,
+       "ele_res": 87.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 2102.0
+      },
+      "price_chaos": 5.0,
+      "rank": 10,
+      "of": 10,
+      "text": "Rarity: RARE\nTorment Skin\nLegion Plate\nItem Level: 84\nImplicits: 0\n97% increased Armour\n+148 to maximum Life\n+43% to Cold Resistance\n+44% to Lightning Resistance\nReflects 36 Physical Damage to Melee Attackers"
+     }
+    ]
+   },
+   "high_evasion": {
+    "name": "Chimeric Mantle",
+    "base": "Supreme Leather",
+    "item_level": 87,
+    "quality": 0,
+    "mods": [
+     {
+      "type": "explicit",
+      "text": "+51 to Dexterity"
+     },
+     {
+      "type": "explicit",
+      "text": "+110 to Evasion Rating"
+     },
+     {
+      "type": "explicit",
+      "text": "104% increased Evasion Rating"
+     },
+     {
+      "type": "explicit",
+      "text": "+174 to maximum Life"
+     },
+     {
+      "type": "explicit",
+      "text": "+47% to Cold Resistance"
+     },
+     {
+      "type": "explicit",
+      "text": "+46% to Lightning Resistance"
+     }
+    ],
+    "pseudo": {
+     "life": 174.0,
+     "ele_res": 93.0,
+     "chaos_res": 0,
+     "movement_speed": 0.0,
+     "attack_speed": 0,
+     "ele_attack": 0.0
+    },
+    "defence_shown": {
+     "Evasion Rating": 2173.0
+    },
+    "price_chaos": 9.0,
+    "rank": 5,
+    "of": 10,
+    "text": "Rarity: RARE\nChimeric Mantle\nSupreme Leather\nItem Level: 87\nImplicits: 0\n+51 to Dexterity\n+110 to Evasion Rating\n104% increased Evasion Rating\n+174 to maximum Life\n+47% to Cold Resistance\n+46% to Lightning Resistance",
+    "thresholds": {
+     "pseudo_total_life": 90,
+     "pseudo_total_elemental_resistance": 60,
+     "evasion_min": 1800
+    },
+    "key_mod": "high_evasion",
+    "from": "2026-11-29-rD/chest.json",
+    "candidates": [
+     {
+      "name": "Havoc Veil",
+      "base": "Syndicate's Garb",
+      "item_level": 85,
+      "quality": 29,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+434 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "91% increased Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+141 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+42% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+43% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "27% increased Stun and Block Recovery"
+       }
+      ],
+      "pseudo": {
+       "life": 141.0,
+       "ele_res": 85.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 4470.0
+      },
+      "price_chaos": 3.0,
+      "rank": 1,
+      "of": 10,
+      "text": "Rarity: RARE\nHavoc Veil\nSyndicate's Garb\nQuality: 29\nItem Level: 85\nImplicits: 0\n+434 to Evasion Rating\n91% increased Evasion Rating\n+141 to maximum Life\n+42% to Cold Resistance\n+43% to Lightning Resistance\n27% increased Stun and Block Recovery"
+     },
+     {
+      "name": "Miracle Sanctuary",
+      "base": "Syndicate's Garb",
+      "item_level": 86,
+      "quality": 18,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+70 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "106% increased Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+186 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "Regenerate 153.4 Life per second"
+       },
+       {
+        "type": "explicit",
+        "text": "+48% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+45% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 186.0,
+       "ele_res": 93.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 3483.0
+      },
+      "price_chaos": 3.0,
+      "rank": 2,
+      "of": 10,
+      "text": "Rarity: RARE\nMiracle Sanctuary\nSyndicate's Garb\nQuality: 18\nItem Level: 86\nImplicits: 0\n+70 to Evasion Rating\n106% increased Evasion Rating\n+186 to maximum Life\nRegenerate 153.4 Life per second\n+48% to Fire Resistance\n+45% to Lightning Resistance"
+     },
+     {
+      "name": "Apocalypse Pelt",
+      "base": "Syndicate's Garb",
+      "item_level": 85,
+      "quality": 17,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+73 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "80% increased Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+188 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+44% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Cold Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 188.0,
+       "ele_res": 91.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 2925.0
+      },
+      "price_chaos": 3.0,
+      "rank": 3,
+      "of": 10,
+      "text": "Rarity: RARE\nApocalypse Pelt\nSyndicate's Garb\nQuality: 17\nItem Level: 85\nImplicits: 0\n+73 to Evasion Rating\n80% increased Evasion Rating\n+188 to maximum Life\n+44% to Fire Resistance\n+47% to Cold Resistance"
+     },
+     {
+      "name": "Oblivion Suit",
+      "base": "Assassin's Garb",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "3% increased Movement Speed"
+       },
+       {
+        "type": "explicit",
+        "text": "32% reduced Attribute Requirements"
+       },
+       {
+        "type": "explicit",
+        "text": "+443 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "98% increased Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+159 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+44% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 159.0,
+       "ele_res": 91.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 2370.0
+      },
+      "price_chaos": 10.0,
+      "rank": 4,
+      "of": 10,
+      "text": "Rarity: RARE\nOblivion Suit\nAssassin's Garb\nItem Level: 85\nImplicits: 1\n3% increased Movement Speed\n32% reduced Attribute Requirements\n+443 to Evasion Rating\n98% increased Evasion Rating\n+159 to maximum Life\n+47% to Fire Resistance\n+44% to Lightning Resistance"
+     },
+     {
+      "name": "Chimeric Mantle",
+      "base": "Supreme Leather",
+      "item_level": 87,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+51 to Dexterity"
+       },
+       {
+        "type": "explicit",
+        "text": "+110 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "104% increased Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+174 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+46% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 174.0,
+       "ele_res": 93.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 2173.0
+      },
+      "price_chaos": 9.0,
+      "rank": 5,
+      "of": 10,
+      "text": "Rarity: RARE\nChimeric Mantle\nSupreme Leather\nItem Level: 87\nImplicits: 0\n+51 to Dexterity\n+110 to Evasion Rating\n104% increased Evasion Rating\n+174 to maximum Life\n+47% to Cold Resistance\n+46% to Lightning Resistance"
+     },
+     {
+      "name": "Pandemonium Suit",
+      "base": "Assassin's Garb",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "3% increased Movement Speed"
+       },
+       {
+        "type": "explicit",
+        "text": "+486 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "97% increased Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+132 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "Regenerate 121.4 Life per second"
+       },
+       {
+        "type": "explicit",
+        "text": "+48% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+44% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 132.0,
+       "ele_res": 92.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 2504.0
+      },
+      "price_chaos": 1.0,
+      "rank": 6,
+      "of": 10,
+      "text": "Rarity: RARE\nPandemonium Suit\nAssassin's Garb\nItem Level: 85\nImplicits: 1\n3% increased Movement Speed\n+486 to Evasion Rating\n97% increased Evasion Rating\n+132 to maximum Life\nRegenerate 121.4 Life per second\n+48% to Cold Resistance\n+44% to Lightning Resistance"
+     },
+     {
+      "name": "Rune Sanctuary",
+      "base": "Exquisite Leather",
+      "item_level": 86,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+461 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "108% increased Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+126 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+42% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+43% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "28% increased Stun and Block Recovery"
+       }
+      ],
+      "pseudo": {
+       "life": 126.0,
+       "ele_res": 85.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 2594.0
+      },
+      "price_chaos": 10.0,
+      "rank": 7,
+      "of": 10,
+      "text": "Rarity: RARE\nRune Sanctuary\nExquisite Leather\nItem Level: 86\nImplicits: 0\n+461 to Evasion Rating\n108% increased Evasion Rating\n+126 to maximum Life\n+42% to Fire Resistance\n+43% to Cold Resistance\n28% increased Stun and Block Recovery"
+     },
+     {
+      "name": "Sol Coat",
+      "base": "Supreme Leather",
+      "item_level": 85,
+      "quality": 21,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "97% increased Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+147 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "Regenerate 144.3 Life per second"
+       },
+       {
+        "type": "explicit",
+        "text": "+43% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+43% to Cold Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 147.0,
+       "ele_res": 86.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 2276.0
+      },
+      "price_chaos": 10.0,
+      "rank": 8,
+      "of": 10,
+      "text": "Rarity: RARE\nSol Coat\nSupreme Leather\nQuality: 21\nItem Level: 85\nImplicits: 0\n97% increased Evasion Rating\n+147 to maximum Life\nRegenerate 144.3 Life per second\n+43% to Fire Resistance\n+43% to Cold Resistance"
+     },
+     {
+      "name": "Golem Coat",
+      "base": "Supreme Leather",
+      "item_level": 82,
+      "quality": 24,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+260 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "41% increased Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+161 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+43% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+37% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "16% increased Stun and Block Recovery"
+       }
+      ],
+      "pseudo": {
+       "life": 161.0,
+       "ele_res": 80.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 2191.0
+      },
+      "price_chaos": 5.0,
+      "rank": 9,
+      "of": 10,
+      "text": "Rarity: RARE\nGolem Coat\nSupreme Leather\nQuality: 24\nItem Level: 82\nImplicits: 0\n+260 to Evasion Rating\n41% increased Evasion Rating\n+161 to maximum Life\n+43% to Fire Resistance\n+37% to Cold Resistance\n16% increased Stun and Block Recovery"
+     },
+     {
+      "name": "Blood Pelt",
+      "base": "Zodiac Leather",
+      "item_level": 72,
+      "quality": 24,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "82% increased Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+138 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+37% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+44% to Lightning Resistance"
+       },
+       {
+        "type": "crafted",
+        "text": "+24% to Cold Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 138.0,
+       "ele_res": 105.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 2151.0
+      },
+      "price_chaos": 3.0,
+      "rank": 10,
+      "of": 10,
+      "text": "Rarity: RARE\nBlood Pelt\nZodiac Leather\nQuality: 24\nItem Level: 72\nImplicits: 0\n82% increased Evasion Rating\n+138 to maximum Life\n+37% to Fire Resistance\n+44% to Lightning Resistance\n{crafted}+24% to Cold Resistance"
+     }
+    ]
+   },
+   "high_es": {
+    "name": "Gale Mantle",
+    "base": "Arcane Vestment",
+    "item_level": 84,
+    "quality": 0,
+    "mods": [
+     {
+      "type": "explicit",
+      "text": "+58 to maximum Energy Shield"
+     },
+     {
+      "type": "explicit",
+      "text": "76% increased Energy Shield"
+     },
+     {
+      "type": "explicit",
+      "text": "51% faster start of Energy Shield Recharge"
+     },
+     {
+      "type": "explicit",
+      "text": "+154 to maximum Life"
+     },
+     {
+      "type": "explicit",
+      "text": "+29% to Fire Resistance"
+     },
+     {
+      "type": "explicit",
+      "text": "+47% to Lightning Resistance"
+     }
+    ],
+    "pseudo": {
+     "life": 154.0,
+     "ele_res": 76.0,
+     "chaos_res": 0,
+     "movement_speed": 0.0,
+     "attack_speed": 0,
+     "ele_attack": 0.0
+    },
+    "defence_shown": {
+     "Energy Shield": 473.0
+    },
+    "price_chaos": 1.0,
+    "rank": 5,
+    "of": 10,
+    "text": "Rarity: RARE\nGale Mantle\nArcane Vestment\nItem Level: 84\nImplicits: 0\n+58 to maximum Energy Shield\n76% increased Energy Shield\n51% faster start of Energy Shield Recharge\n+154 to maximum Life\n+29% to Fire Resistance\n+47% to Lightning Resistance",
+    "thresholds": {
+     "pseudo_total_life": 90,
+     "pseudo_total_elemental_resistance": 60,
+     "energy_shield_min": 450
+    },
+    "key_mod": "high_es",
+    "from": "2026-11-29-rD/chest.json",
+    "candidates": [
+     {
+      "name": "Chimeric Skin",
+      "base": "Nightweave Robe",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+98 to maximum Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "87% increased Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+163 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+42% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+45% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 163.0,
+       "ele_res": 134.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Energy Shield": 660.0
+      },
+      "price_chaos": 5.0,
+      "rank": 1,
+      "of": 10,
+      "text": "Rarity: RARE\nChimeric Skin\nNightweave Robe\nItem Level: 85\nImplicits: 0\n+98 to maximum Energy Shield\n87% increased Energy Shield\n+163 to maximum Life\n+42% to Fire Resistance\n+45% to Cold Resistance\n+47% to Lightning Resistance"
+     },
+     {
+      "name": "Grim Cloak",
+      "base": "Destroyer Regalia",
+      "item_level": 85,
+      "quality": 11,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+84 to maximum Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "92% increased Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+155 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+48% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 155.0,
+       "ele_res": 95.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Energy Shield": 450.0
+      },
+      "price_chaos": 2.0,
+      "rank": 2,
+      "of": 10,
+      "text": "Rarity: RARE\nGrim Cloak\nDestroyer Regalia\nQuality: 11\nItem Level: 85\nImplicits: 0\n+84 to maximum Energy Shield\n92% increased Energy Shield\n+155 to maximum Life\n+47% to Fire Resistance\n+48% to Lightning Resistance"
+     },
+     {
+      "name": "Dragon Suit",
+      "base": "Arcane Vestment",
+      "item_level": 84,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+86 to maximum Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "41% increased Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+161 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "17% increased Stun and Block Recovery"
+       }
+      ],
+      "pseudo": {
+       "life": 161.0,
+       "ele_res": 94.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Energy Shield": 413.0
+      },
+      "price_chaos": 5.0,
+      "rank": 3,
+      "of": 10,
+      "text": "Rarity: RARE\nDragon Suit\nArcane Vestment\nItem Level: 84\nImplicits: 0\n+86 to maximum Energy Shield\n41% increased Energy Shield\n+161 to maximum Life\n+47% to Fire Resistance\n+47% to Cold Resistance\n17% increased Stun and Block Recovery"
+     },
+     {
+      "name": "Carrion Keep",
+      "base": "Twilight Regalia",
+      "item_level": 84,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "40% increased Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+167 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+42% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+44% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "17% increased Stun and Block Recovery"
+       }
+      ],
+      "pseudo": {
+       "life": 167.0,
+       "ele_res": 86.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Energy Shield": 392.0
+      },
+      "price_chaos": 10.0,
+      "rank": 4,
+      "of": 10,
+      "text": "Rarity: RARE\nCarrion Keep\nTwilight Regalia\nItem Level: 84\nImplicits: 0\n40% increased Energy Shield\n+167 to maximum Life\n+42% to Fire Resistance\n+44% to Lightning Resistance\n17% increased Stun and Block Recovery"
+     },
+     {
+      "name": "Gale Mantle",
+      "base": "Arcane Vestment",
+      "item_level": 84,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+58 to maximum Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "76% increased Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "51% faster start of Energy Shield Recharge"
+       },
+       {
+        "type": "explicit",
+        "text": "+154 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+29% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 154.0,
+       "ele_res": 76.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Energy Shield": 473.0
+      },
+      "price_chaos": 1.0,
+      "rank": 5,
+      "of": 10,
+      "text": "Rarity: RARE\nGale Mantle\nArcane Vestment\nItem Level: 84\nImplicits: 0\n+58 to maximum Energy Shield\n76% increased Energy Shield\n51% faster start of Energy Shield Recharge\n+154 to maximum Life\n+29% to Fire Resistance\n+47% to Lightning Resistance"
+     },
+     {
+      "name": "Eagle Wrap",
+      "base": "Twilight Regalia",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "112% increased Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+121 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+33% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "38% increased Stun and Block Recovery"
+       }
+      ],
+      "pseudo": {
+       "life": 121.0,
+       "ele_res": 80.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Energy Shield": 583.0
+      },
+      "price_chaos": 4.0,
+      "rank": 6,
+      "of": 10,
+      "text": "Rarity: RARE\nEagle Wrap\nTwilight Regalia\nItem Level: 85\nImplicits: 0\n112% increased Energy Shield\n+121 to maximum Life\n+33% to Fire Resistance\n+47% to Lightning Resistance\n38% increased Stun and Block Recovery"
+     },
+     {
+      "name": "Carrion Skin",
+      "base": "Twilight Regalia",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "41% increased Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+151 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+42% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "17% increased Stun and Block Recovery"
+       }
+      ],
+      "pseudo": {
+       "life": 151.0,
+       "ele_res": 89.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Energy Shield": 412.0
+      },
+      "price_chaos": 5.0,
+      "rank": 7,
+      "of": 10,
+      "text": "Rarity: RARE\nCarrion Skin\nTwilight Regalia\nItem Level: 85\nImplicits: 0\n41% increased Energy Shield\n+151 to maximum Life\n+42% to Fire Resistance\n+47% to Cold Resistance\n17% increased Stun and Block Recovery"
+     },
+     {
+      "name": "Storm Wrap",
+      "base": "Twilight Regalia",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+51 to Intelligence"
+       },
+       {
+        "type": "explicit",
+        "text": "+100 to maximum Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+153 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+22 to maximum Mana"
+       },
+       {
+        "type": "explicit",
+        "text": "+43% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+43% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 153.0,
+       "ele_res": 86.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Energy Shield": 398.0
+      },
+      "price_chaos": 7.0,
+      "rank": 8,
+      "of": 10,
+      "text": "Rarity: RARE\nStorm Wrap\nTwilight Regalia\nItem Level: 85\nImplicits: 0\n+51 to Intelligence\n+100 to maximum Energy Shield\n+153 to maximum Life\n+22 to maximum Mana\n+43% to Fire Resistance\n+43% to Lightning Resistance"
+     },
+     {
+      "name": "Death Coat",
+      "base": "Arcane Vestment",
+      "item_level": 80,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+43 to Intelligence"
+       },
+       {
+        "type": "explicit",
+        "text": "90% increased Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+135 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+40% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+43% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 135.0,
+       "ele_res": 83.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Energy Shield": 410.0
+      },
+      "price_chaos": 3.0,
+      "rank": 9,
+      "of": 10,
+      "text": "Rarity: RARE\nDeath Coat\nArcane Vestment\nItem Level: 80\nImplicits: 0\n+43 to Intelligence\n90% increased Energy Shield\n+135 to maximum Life\n+40% to Fire Resistance\n+43% to Lightning Resistance"
+     },
+     {
+      "name": "Cataclysm Wrap",
+      "base": "Necrotic Armour",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "127% increased Evasion and Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+126 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+32% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+31% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "16% increased Stun and Block Recovery"
+       }
+      ],
+      "pseudo": {
+       "life": 126.0,
+       "ele_res": 63.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 1880.0,
+       "Energy Shield": 377.0
+      },
+      "price_chaos": 10.0,
+      "rank": 10,
+      "of": 10,
+      "text": "Rarity: RARE\nCataclysm Wrap\nNecrotic Armour\nItem Level: 85\nImplicits: 0\n127% increased Evasion and Energy Shield\n+126 to maximum Life\n+32% to Fire Resistance\n+31% to Cold Resistance\n16% increased Stun and Block Recovery"
      }
     ]
    }
@@ -2850,6 +4898,519 @@
       "text": "Rarity: RARE\nGolem Brow\nSunfire Circlet\nItem Level: 85\nImplicits: 0\n+508 to Accuracy Rating\n+118 to maximum Life\n+72 to maximum Mana\n+47% to Fire Resistance\n+48% to Cold Resistance"
      }
     ]
+   },
+   "chaos_res": {
+    "name": "Storm Salvation",
+    "base": "Archdemon Crown",
+    "item_level": 83,
+    "quality": 0,
+    "mods": [
+     {
+      "type": "implicit",
+      "text": "-2 to Level of Socketed Support Gems"
+     },
+     {
+      "type": "implicit",
+      "text": "+2 to Level of Socketed Skill Gems"
+     },
+     {
+      "type": "explicit",
+      "text": "33% increased Armour and Energy Shield"
+     },
+     {
+      "type": "explicit",
+      "text": "+121 to maximum Life"
+     },
+     {
+      "type": "explicit",
+      "text": "+44% to Fire Resistance"
+     },
+     {
+      "type": "explicit",
+      "text": "+33% to Lightning Resistance"
+     },
+     {
+      "type": "explicit",
+      "text": "+27% to Chaos Resistance"
+     },
+     {
+      "type": "explicit",
+      "text": "14% increased Stun and Block Recovery"
+     }
+    ],
+    "pseudo": {
+     "life": 121.0,
+     "ele_res": 77.0,
+     "chaos_res": 27.0,
+     "movement_speed": 0.0,
+     "attack_speed": 0,
+     "ele_attack": 0.0
+    },
+    "defence_shown": {
+     "Armour": 263.0,
+     "Energy Shield": 53.0
+    },
+    "price_chaos": 3.0,
+    "rank": 5,
+    "of": 10,
+    "text": "Rarity: RARE\nStorm Salvation\nArchdemon Crown\nItem Level: 83\nImplicits: 2\n-2 to Level of Socketed Support Gems\n+2 to Level of Socketed Skill Gems\n33% increased Armour and Energy Shield\n+121 to maximum Life\n+44% to Fire Resistance\n+33% to Lightning Resistance\n+27% to Chaos Resistance\n14% increased Stun and Block Recovery",
+    "thresholds": {
+     "pseudo_total_life": 70,
+     "pseudo_total_elemental_resistance": 45,
+     "pseudo_total_chaos_resistance": 20
+    },
+    "key_mod": "chaos_res",
+    "from": "2026-11-29-rD/helmet.json",
+    "candidates": [
+     {
+      "name": "Storm Peak",
+      "base": "Faithful Helmet",
+      "item_level": 82,
+      "quality": 23,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "6% of Physical Damage from Hits taken as Fire Damage"
+       },
+       {
+        "type": "implicit",
+        "text": "9% increased Cast Speed"
+       },
+       {
+        "type": "explicit",
+        "text": "+140 to Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+47 to maximum Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+115 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+69 to maximum Mana"
+       },
+       {
+        "type": "explicit",
+        "text": "+42% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+44% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+29% to Chaos Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 115.0,
+       "ele_res": 86.0,
+       "chaos_res": 29.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 529.0,
+       "Energy Shield": 129.0
+      },
+      "price_chaos": 10.0,
+      "rank": 1,
+      "of": 10,
+      "text": "Rarity: RARE\nStorm Peak\nFaithful Helmet\nQuality: 23\nItem Level: 82\nImplicits: 2\n6% of Physical Damage from Hits taken as Fire Damage\n9% increased Cast Speed\n+140 to Armour\n+47 to maximum Energy Shield\n+115 to maximum Life\n+69 to maximum Mana\n+42% to Cold Resistance\n+44% to Lightning Resistance\n+29% to Chaos Resistance"
+     },
+     {
+      "name": "Storm Salvation",
+      "base": "Noble Tricorne",
+      "item_level": 82,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+77 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+156 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+19% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+28% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+26% to Chaos Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 156.0,
+       "ele_res": 47.0,
+       "chaos_res": 26.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 318.0
+      },
+      "price_chaos": 5.0,
+      "rank": 2,
+      "of": 10,
+      "text": "Rarity: RARE\nStorm Salvation\nNoble Tricorne\nItem Level: 82\nImplicits: 0\n+77 to Evasion Rating\n+156 to maximum Life\n+19% to Fire Resistance\n+28% to Lightning Resistance\n+26% to Chaos Resistance"
+     },
+     {
+      "name": "Grim Salvation",
+      "base": "Conquest Helmet",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+33 to Strength"
+       },
+       {
+        "type": "explicit",
+        "text": "+132 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+45% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+32% to Chaos Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 148.5,
+       "ele_res": 45.0,
+       "chaos_res": 32.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 355.0,
+       "Evasion Rating": 355.0
+      },
+      "price_chaos": 5.0,
+      "rank": 3,
+      "of": 10,
+      "text": "Rarity: RARE\nGrim Salvation\nConquest Helmet\nItem Level: 85\nImplicits: 0\n+33 to Strength\n+132 to maximum Life\n+45% to Cold Resistance\n+32% to Chaos Resistance"
+     },
+     {
+      "name": "Vengeance Dome",
+      "base": "Majestic Pelt",
+      "item_level": 84,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+55 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+149 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+29% to Chaos Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 149.0,
+       "ele_res": 47.0,
+       "chaos_res": 29.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 685.0
+      },
+      "price_chaos": 5.0,
+      "rank": 4,
+      "of": 10,
+      "text": "Rarity: RARE\nVengeance Dome\nMajestic Pelt\nItem Level: 84\nImplicits: 0\n+55 to Evasion Rating\n+149 to maximum Life\n+47% to Lightning Resistance\n+29% to Chaos Resistance"
+     },
+     {
+      "name": "Storm Salvation",
+      "base": "Archdemon Crown",
+      "item_level": 83,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "-2 to Level of Socketed Support Gems"
+       },
+       {
+        "type": "implicit",
+        "text": "+2 to Level of Socketed Skill Gems"
+       },
+       {
+        "type": "explicit",
+        "text": "33% increased Armour and Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+121 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+44% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+33% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+27% to Chaos Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "14% increased Stun and Block Recovery"
+       }
+      ],
+      "pseudo": {
+       "life": 121.0,
+       "ele_res": 77.0,
+       "chaos_res": 27.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 263.0,
+       "Energy Shield": 53.0
+      },
+      "price_chaos": 3.0,
+      "rank": 5,
+      "of": 10,
+      "text": "Rarity: RARE\nStorm Salvation\nArchdemon Crown\nItem Level: 83\nImplicits: 2\n-2 to Level of Socketed Support Gems\n+2 to Level of Socketed Skill Gems\n33% increased Armour and Energy Shield\n+121 to maximum Life\n+44% to Fire Resistance\n+33% to Lightning Resistance\n+27% to Chaos Resistance\n14% increased Stun and Block Recovery"
+     },
+     {
+      "name": "Honour Glance",
+      "base": "Hubris Circlet",
+      "item_level": 81,
+      "quality": 23,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+22 to maximum Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+145 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+45% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+28% to Chaos Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 145.0,
+       "ele_res": 45.0,
+       "chaos_res": 28.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Energy Shield": 134.0
+      },
+      "price_chaos": 5.0,
+      "rank": 6,
+      "of": 10,
+      "text": "Rarity: RARE\nHonour Glance\nHubris Circlet\nQuality: 23\nItem Level: 81\nImplicits: 0\n+22 to maximum Energy Shield\n+145 to maximum Life\n+45% to Cold Resistance\n+28% to Chaos Resistance"
+     },
+     {
+      "name": "Tempest Ward",
+      "base": "Blizzard Crown",
+      "item_level": 75,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "Adds 84 to 119 Cold Damage"
+       },
+       {
+        "type": "implicit",
+        "text": "Your Hits treat Cold Resistance as 10% higher than actual value"
+       },
+       {
+        "type": "explicit",
+        "text": "+127 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+37% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+29% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+24% to Chaos Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 127.0,
+       "ele_res": 66.0,
+       "chaos_res": 24.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 211.0,
+       "Energy Shield": 43.0
+      },
+      "price_chaos": 10.0,
+      "rank": 7,
+      "of": 10,
+      "text": "Rarity: RARE\nTempest Ward\nBlizzard Crown\nItem Level: 75\nImplicits: 2\nAdds 84 to 119 Cold Damage\nYour Hits treat Cold Resistance as 10% higher than actual value\n+127 to maximum Life\n+37% to Cold Resistance\n+29% to Lightning Resistance\n+24% to Chaos Resistance"
+     },
+     {
+      "name": "Blight Peak",
+      "base": "Fluted Bascinet",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+51 to Dexterity"
+       },
+       {
+        "type": "explicit",
+        "text": "+140 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+37% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+20% to Fire and Chaos Resistances"
+       }
+      ],
+      "pseudo": {
+       "life": 140.0,
+       "ele_res": 57.0,
+       "chaos_res": 20.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 165.0,
+       "Evasion Rating": 165.0
+      },
+      "price_chaos": 8.0,
+      "rank": 8,
+      "of": 10,
+      "text": "Rarity: RARE\nBlight Peak\nFluted Bascinet\nItem Level: 85\nImplicits: 0\n+51 to Dexterity\n+140 to maximum Life\n+37% to Lightning Resistance\n+20% to Fire and Chaos Resistances"
+     },
+     {
+      "name": "Pandemonium Salvation",
+      "base": "Jester Mask",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+134 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "Regenerate 65.3 Life per second"
+       },
+       {
+        "type": "explicit",
+        "text": "+23% to Item Rarity"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+32% to Chaos Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 134.0,
+       "ele_res": 47.0,
+       "chaos_res": 32.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 295.0,
+       "Energy Shield": 59.0
+      },
+      "price_chaos": 1.0,
+      "rank": 9,
+      "of": 10,
+      "text": "Rarity: RARE\nPandemonium Salvation\nJester Mask\nItem Level: 85\nImplicits: 0\n+134 to maximum Life\nRegenerate 65.3 Life per second\n+23% to Item Rarity\n+47% to Fire Resistance\n+32% to Chaos Resistance"
+     },
+     {
+      "name": "Demon Ward",
+      "base": "Hubris Circlet",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "99% increased Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+123 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+46% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+29% to Chaos Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 123.0,
+       "ele_res": 46.0,
+       "chaos_res": 29.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Energy Shield": 183.0
+      },
+      "price_chaos": 3.0,
+      "rank": 10,
+      "of": 10,
+      "text": "Rarity: RARE\nDemon Ward\nHubris Circlet\nItem Level: 85\nImplicits: 0\n99% increased Energy Shield\n+123 to maximum Life\n+46% to Lightning Resistance\n+29% to Chaos Resistance"
+     }
+    ]
    }
   },
   "Gloves": {
@@ -4279,6 +6840,993 @@
       "rank": 10,
       "of": 10,
       "text": "Rarity: RARE\nCarrion Fist\nFingerless Silk Gloves\nItem Level: 85\nImplicits: 1\n20% increased Spell Damage\nAdds 4 to 9 Physical Damage to Attacks\n+404 to Accuracy Rating\n+99 to maximum Life\n+71 to maximum Mana\n+42% to Fire Resistance\n+43% to Cold Resistance"
+     }
+    ]
+   },
+   "chaos_res": {
+    "name": "Phoenix Hold",
+    "base": "Spiked Gloves",
+    "item_level": 84,
+    "quality": 24,
+    "mods": [
+     {
+      "type": "implicit",
+      "text": "28% increased Melee Damage"
+     },
+     {
+      "type": "explicit",
+      "text": "41% increased Armour"
+     },
+     {
+      "type": "explicit",
+      "text": "+104 to maximum Life"
+     },
+     {
+      "type": "explicit",
+      "text": "+45% to Lightning Resistance"
+     },
+     {
+      "type": "explicit",
+      "text": "+34% to Chaos Resistance"
+     },
+     {
+      "type": "explicit",
+      "text": "17% increased Stun and Block Recovery"
+     }
+    ],
+    "pseudo": {
+     "life": 104.0,
+     "ele_res": 45.0,
+     "chaos_res": 34.0,
+     "movement_speed": 0.0,
+     "attack_speed": 0,
+     "ele_attack": 0.0
+    },
+    "defence_shown": {
+     "Armour": 385.0
+    },
+    "price_chaos": 10.0,
+    "rank": 5,
+    "of": 9,
+    "text": "Rarity: RARE\nPhoenix Hold\nSpiked Gloves\nQuality: 24\nItem Level: 84\nImplicits: 1\n28% increased Melee Damage\n41% increased Armour\n+104 to maximum Life\n+45% to Lightning Resistance\n+34% to Chaos Resistance\n17% increased Stun and Block Recovery",
+    "thresholds": {
+     "pseudo_total_life": 60,
+     "pseudo_total_elemental_resistance": 35,
+     "pseudo_total_chaos_resistance": 20
+    },
+    "key_mod": "chaos_res",
+    "from": "2026-11-29-rD/gloves.json",
+    "candidates": [
+     {
+      "name": "Brimstone Fist",
+      "base": "Leviathan Gauntlets",
+      "item_level": 85,
+      "quality": 23,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+50 to Strength"
+       },
+       {
+        "type": "explicit",
+        "text": "+106 to Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+114 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+14% to Item Rarity"
+       },
+       {
+        "type": "explicit",
+        "text": "+48% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+32% to Chaos Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 139.0,
+       "ele_res": 48.0,
+       "chaos_res": 32.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 574.0
+      },
+      "price_chaos": 5.0,
+      "rank": 1,
+      "of": 9,
+      "text": "Rarity: RARE\nBrimstone Fist\nLeviathan Gauntlets\nQuality: 23\nItem Level: 85\nImplicits: 0\n+50 to Strength\n+106 to Armour\n+114 to maximum Life\n+14% to Item Rarity\n+48% to Fire Resistance\n+32% to Chaos Resistance"
+     },
+     {
+      "name": "Brimstone Fist",
+      "base": "Stealth Gloves",
+      "item_level": 85,
+      "quality": 15,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+111 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+124 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+44% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+32% to Chaos Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "0.39% of Physical Attack Damage Leeched as Life"
+       }
+      ],
+      "pseudo": {
+       "life": 124.0,
+       "ele_res": 44.0,
+       "chaos_res": 32.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 419.0
+      },
+      "price_chaos": 2.0,
+      "rank": 2,
+      "of": 9,
+      "text": "Rarity: RARE\nBrimstone Fist\nStealth Gloves\nQuality: 15\nItem Level: 85\nImplicits: 0\n+111 to Evasion Rating\n+124 to maximum Life\n+44% to Cold Resistance\n+32% to Chaos Resistance\n0.39% of Physical Attack Damage Leeched as Life"
+     },
+     {
+      "name": "Blight Fingers",
+      "base": "Slink Gloves",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "84% increased Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+121 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+45% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+29% to Chaos Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 121.0,
+       "ele_res": 45.0,
+       "chaos_res": 29.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 464.0
+      },
+      "price_chaos": 10.0,
+      "rank": 3,
+      "of": 9,
+      "text": "Rarity: RARE\nBlight Fingers\nSlink Gloves\nItem Level: 85\nImplicits: 0\n84% increased Evasion Rating\n+121 to maximum Life\n+45% to Cold Resistance\n+29% to Chaos Resistance"
+     },
+     {
+      "name": "Woe Caress",
+      "base": "Stealth Gloves",
+      "item_level": 73,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+113 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "30% increased Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+129 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+24% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "Gain 26 Mana per Enemy Killed"
+       },
+       {
+        "type": "explicit",
+        "text": "+20% to Lightning and Chaos Resistances"
+       }
+      ],
+      "pseudo": {
+       "life": 129.0,
+       "ele_res": 44.0,
+       "chaos_res": 20.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 447.0
+      },
+      "price_chaos": 5.0,
+      "rank": 4,
+      "of": 9,
+      "text": "Rarity: RARE\nWoe Caress\nStealth Gloves\nItem Level: 73\nImplicits: 0\n+113 to Evasion Rating\n30% increased Evasion Rating\n+129 to maximum Life\n+24% to Fire Resistance\nGain 26 Mana per Enemy Killed\n+20% to Lightning and Chaos Resistances"
+     },
+     {
+      "name": "Phoenix Hold",
+      "base": "Spiked Gloves",
+      "item_level": 84,
+      "quality": 24,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "28% increased Melee Damage"
+       },
+       {
+        "type": "explicit",
+        "text": "41% increased Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+104 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+45% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+34% to Chaos Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "17% increased Stun and Block Recovery"
+       }
+      ],
+      "pseudo": {
+       "life": 104.0,
+       "ele_res": 45.0,
+       "chaos_res": 34.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 385.0
+      },
+      "price_chaos": 10.0,
+      "rank": 5,
+      "of": 9,
+      "text": "Rarity: RARE\nPhoenix Hold\nSpiked Gloves\nQuality: 24\nItem Level: 84\nImplicits: 1\n28% increased Melee Damage\n41% increased Armour\n+104 to maximum Life\n+45% to Lightning Resistance\n+34% to Chaos Resistance\n17% increased Stun and Block Recovery"
+     },
+     {
+      "name": "Armageddon Nails",
+      "base": "Velour Gloves",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+101 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "Regenerate 53.5 Life per second"
+       },
+       {
+        "type": "explicit",
+        "text": "+46% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+27% to Chaos Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 101.0,
+       "ele_res": 46.0,
+       "chaos_res": 27.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 373.0
+      },
+      "price_chaos": 5.0,
+      "rank": 6,
+      "of": 9,
+      "text": "Rarity: RARE\nArmageddon Nails\nVelour Gloves\nItem Level: 85\nImplicits: 0\n+101 to maximum Life\nRegenerate 53.5 Life per second\n+46% to Cold Resistance\n+27% to Chaos Resistance"
+     },
+     {
+      "name": "Blight Vise",
+      "base": "Wyrmscale Gauntlets",
+      "item_level": 77,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "Inflict Lightning Exposure on Hit, applying -11% to Lightning Resistance"
+       },
+       {
+        "type": "implicit",
+        "text": "Adds 3 to 8 Physical Damage to Attacks"
+       },
+       {
+        "type": "explicit",
+        "text": "+28 to Strength"
+       },
+       {
+        "type": "explicit",
+        "text": "Adds 4 to 9 Physical Damage to Attacks"
+       },
+       {
+        "type": "explicit",
+        "text": "+67 to Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+49 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+43% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+21% to Chaos Resistance"
+       },
+       {
+        "type": "crafted",
+        "text": "+64 to maximum Life"
+       }
+      ],
+      "pseudo": {
+       "life": 78.0,
+       "ele_res": 43.0,
+       "chaos_res": 21.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 170.0,
+       "Evasion Rating": 152.0
+      },
+      "price_chaos": 5.0,
+      "rank": 7,
+      "of": 9,
+      "text": "Rarity: RARE\nBlight Vise\nWyrmscale Gauntlets\nItem Level: 77\nImplicits: 2\nInflict Lightning Exposure on Hit, applying -11% to Lightning Resistance\nAdds 3 to 8 Physical Damage to Attacks\n+28 to Strength\nAdds 4 to 9 Physical Damage to Attacks\n+67 to Armour\n+49 to Evasion Rating\n+43% to Lightning Resistance\n+21% to Chaos Resistance\n{crafted}+64 to maximum Life"
+     },
+     {
+      "name": "Dragon Palm",
+      "base": "Martyr Gloves",
+      "item_level": 86,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+67 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+18% to Item Rarity"
+       },
+       {
+        "type": "explicit",
+        "text": "+45% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+29% to Chaos Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 67.0,
+       "ele_res": 45.0,
+       "chaos_res": 29.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 195.0,
+       "Energy Shield": 39.0
+      },
+      "price_chaos": 1.0,
+      "rank": 8,
+      "of": 9,
+      "text": "Rarity: RARE\nDragon Palm\nMartyr Gloves\nItem Level: 86\nImplicits: 0\n+67 to maximum Life\n+18% to Item Rarity\n+45% to Fire Resistance\n+29% to Chaos Resistance"
+     },
+     {
+      "name": "Dusk Palm",
+      "base": "Precursor Gauntlets",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+142 to Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+70 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "Regenerate 29.5 Life per second"
+       },
+       {
+        "type": "explicit",
+        "text": "+35% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+22% to Chaos Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "32% of Physical Damage Converted to Cold Damage"
+       }
+      ],
+      "pseudo": {
+       "life": 70.0,
+       "ele_res": 35.0,
+       "chaos_res": 22.0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 462.0
+      },
+      "price_chaos": 1.0,
+      "rank": 9,
+      "of": 9,
+      "text": "Rarity: RARE\nDusk Palm\nPrecursor Gauntlets\nItem Level: 85\nImplicits: 0\n+142 to Armour\n+70 to maximum Life\nRegenerate 29.5 Life per second\n+35% to Fire Resistance\n+22% to Chaos Resistance\n32% of Physical Damage Converted to Cold Damage"
+     }
+    ]
+   },
+   "attack_speed": {
+    "name": "Spirit Grip",
+    "base": "Shagreen Gloves",
+    "item_level": 77,
+    "quality": 20,
+    "mods": [
+     {
+      "type": "implicit",
+      "text": "10% increased Global Accuracy Rating"
+     },
+     {
+      "type": "implicit",
+      "text": "21% increased Critical Strike Chance for Attacks"
+     },
+     {
+      "type": "explicit",
+      "text": "12% increased Attack Speed"
+     },
+     {
+      "type": "explicit",
+      "text": "+17 to Evasion Rating"
+     },
+     {
+      "type": "explicit",
+      "text": "89% increased Evasion Rating"
+     },
+     {
+      "type": "explicit",
+      "text": "+127 to maximum Life"
+     },
+     {
+      "type": "explicit",
+      "text": "+45% to Lightning Resistance"
+     },
+     {
+      "type": "crafted",
+      "text": "+19 to Strength and Intelligence"
+     }
+    ],
+    "pseudo": {
+     "life": 136.5,
+     "ele_res": 45.0,
+     "chaos_res": 0,
+     "movement_speed": 0.0,
+     "attack_speed": 12.0,
+     "ele_attack": 0.0
+    },
+    "defence_shown": {
+     "Evasion Rating": 517.0
+    },
+    "price_chaos": 6.0,
+    "rank": 5,
+    "of": 10,
+    "text": "Rarity: RARE\nSpirit Grip\nShagreen Gloves\nQuality: 20\nItem Level: 77\nImplicits: 2\n10% increased Global Accuracy Rating\n21% increased Critical Strike Chance for Attacks\n12% increased Attack Speed\n+17 to Evasion Rating\n89% increased Evasion Rating\n+127 to maximum Life\n+45% to Lightning Resistance\n{crafted}+19 to Strength and Intelligence",
+    "thresholds": {
+     "pseudo_total_life": 60,
+     "pseudo_total_elemental_resistance": 35,
+     "increased_attack_speed": 8
+    },
+    "key_mod": "attack_speed",
+    "from": "2026-11-29-rD/gloves.json",
+    "candidates": [
+     {
+      "name": "Carrion Palm",
+      "base": "Warlock Gloves",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "Socketed Gems are Supported by Level 20 Faster Attacks Support"
+       },
+       {
+        "type": "explicit",
+        "text": "Adds 12 to 20 Fire Damage to Attacks"
+       },
+       {
+        "type": "explicit",
+        "text": "14% increased Attack Speed"
+       },
+       {
+        "type": "explicit",
+        "text": "+123 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+46% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+45% to Cold Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 123.0,
+       "ele_res": 91.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 14.0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Energy Shield": 82.0
+      },
+      "price_chaos": 5.0,
+      "rank": 1,
+      "of": 10,
+      "text": "Rarity: RARE\nCarrion Palm\nWarlock Gloves\nItem Level: 85\nImplicits: 0\nSocketed Gems are Supported by Level 20 Faster Attacks Support\nAdds 12 to 20 Fire Damage to Attacks\n14% increased Attack Speed\n+123 to maximum Life\n+46% to Fire Resistance\n+45% to Cold Resistance"
+     },
+     {
+      "name": "Rune Fingers",
+      "base": "Shagreen Gloves",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+57 to Dexterity"
+       },
+       {
+        "type": "explicit",
+        "text": "Adds 3 to 7 Physical Damage to Attacks"
+       },
+       {
+        "type": "explicit",
+        "text": "15% increased Attack Speed"
+       },
+       {
+        "type": "explicit",
+        "text": "+24 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+144 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+39% to Fire Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 144.0,
+       "ele_res": 39.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 15.0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 220.0
+      },
+      "price_chaos": 3.0,
+      "rank": 2,
+      "of": 10,
+      "text": "Rarity: RARE\nRune Fingers\nShagreen Gloves\nItem Level: 85\nImplicits: 0\n+57 to Dexterity\nAdds 3 to 7 Physical Damage to Attacks\n15% increased Attack Speed\n+24 to Evasion Rating\n+144 to maximum Life\n+39% to Fire Resistance"
+     },
+     {
+      "name": "Golem Talons",
+      "base": "Wyvernscale Gauntlets",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "15% increased Attack Speed"
+       },
+       {
+        "type": "explicit",
+        "text": "84% increased Armour and Evasion"
+       },
+       {
+        "type": "explicit",
+        "text": "+88 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+46% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+39% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 88.0,
+       "ele_res": 85.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 15.0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 408.0,
+       "Evasion Rating": 408.0
+      },
+      "price_chaos": 10.0,
+      "rank": 3,
+      "of": 10,
+      "text": "Rarity: RARE\nGolem Talons\nWyvernscale Gauntlets\nItem Level: 85\nImplicits: 0\n15% increased Attack Speed\n84% increased Armour and Evasion\n+88 to maximum Life\n+46% to Cold Resistance\n+39% to Lightning Resistance"
+     },
+     {
+      "name": "Maelström Clutches",
+      "base": "Chimerascale Gauntlets",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "15% increased Attack Speed"
+       },
+       {
+        "type": "explicit",
+        "text": "+67 to Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+73 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+123 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+48% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "Gain 50 Mana per Enemy Killed"
+       }
+      ],
+      "pseudo": {
+       "life": 123.0,
+       "ele_res": 48.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 15.0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 265.0,
+       "Evasion Rating": 271.0
+      },
+      "price_chaos": 9.0,
+      "rank": 4,
+      "of": 10,
+      "text": "Rarity: RARE\nMaelström Clutches\nChimerascale Gauntlets\nItem Level: 85\nImplicits: 0\n15% increased Attack Speed\n+67 to Armour\n+73 to Evasion Rating\n+123 to maximum Life\n+48% to Fire Resistance\nGain 50 Mana per Enemy Killed"
+     },
+     {
+      "name": "Spirit Grip",
+      "base": "Shagreen Gloves",
+      "item_level": 77,
+      "quality": 20,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "10% increased Global Accuracy Rating"
+       },
+       {
+        "type": "implicit",
+        "text": "21% increased Critical Strike Chance for Attacks"
+       },
+       {
+        "type": "explicit",
+        "text": "12% increased Attack Speed"
+       },
+       {
+        "type": "explicit",
+        "text": "+17 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "89% increased Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+127 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+45% to Lightning Resistance"
+       },
+       {
+        "type": "crafted",
+        "text": "+19 to Strength and Intelligence"
+       }
+      ],
+      "pseudo": {
+       "life": 136.5,
+       "ele_res": 45.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 12.0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 517.0
+      },
+      "price_chaos": 6.0,
+      "rank": 5,
+      "of": 10,
+      "text": "Rarity: RARE\nSpirit Grip\nShagreen Gloves\nQuality: 20\nItem Level: 77\nImplicits: 2\n10% increased Global Accuracy Rating\n21% increased Critical Strike Chance for Attacks\n12% increased Attack Speed\n+17 to Evasion Rating\n89% increased Evasion Rating\n+127 to maximum Life\n+45% to Lightning Resistance\n{crafted}+19 to Strength and Intelligence"
+     },
+     {
+      "name": "Pandemonium Fist",
+      "base": "Arcanist Gloves",
+      "item_level": 76,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "15% increased Attack Speed"
+       },
+       {
+        "type": "explicit",
+        "text": "+318 to Accuracy Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+125 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+40% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 125.0,
+       "ele_res": 40.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 15.0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Energy Shield": 50.0
+      },
+      "price_chaos": 9.0,
+      "rank": 6,
+      "of": 10,
+      "text": "Rarity: RARE\nPandemonium Fist\nArcanist Gloves\nItem Level: 76\nImplicits: 0\n15% increased Attack Speed\n+318 to Accuracy Rating\n+125 to maximum Life\n+40% to Lightning Resistance"
+     },
+     {
+      "name": "Death Vise",
+      "base": "Vaal Gauntlets",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "15% increased Attack Speed"
+       },
+       {
+        "type": "explicit",
+        "text": "+116 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "Regenerate 62.8 Life per second"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 116.0,
+       "ele_res": 47.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 15.0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 247.0
+      },
+      "price_chaos": 5.0,
+      "rank": 7,
+      "of": 10,
+      "text": "Rarity: RARE\nDeath Vise\nVaal Gauntlets\nItem Level: 85\nImplicits: 0\n15% increased Attack Speed\n+116 to maximum Life\nRegenerate 62.8 Life per second\n+47% to Lightning Resistance"
+     },
+     {
+      "name": "Torment Hand",
+      "base": "Assassin's Mitts",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "15% increased Attack Speed"
+       },
+       {
+        "type": "explicit",
+        "text": "34% increased Energy Shield Recharge Rate"
+       },
+       {
+        "type": "explicit",
+        "text": "+117 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+43% to Cold Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 117.0,
+       "ele_res": 43.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 15.0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 114.0,
+       "Energy Shield": 23.0
+      },
+      "price_chaos": 8.0,
+      "rank": 8,
+      "of": 10,
+      "text": "Rarity: RARE\nTorment Hand\nAssassin's Mitts\nItem Level: 85\nImplicits: 0\n15% increased Attack Speed\n34% increased Energy Shield Recharge Rate\n+117 to maximum Life\n+43% to Cold Resistance"
+     },
+     {
+      "name": "Eagle Fingers",
+      "base": "Warlock Gloves",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "Adds 8 to 16 Fire Damage to Attacks"
+       },
+       {
+        "type": "explicit",
+        "text": "14% increased Attack Speed"
+       },
+       {
+        "type": "explicit",
+        "text": "+12 to maximum Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+81 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+34% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+48% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 81.0,
+       "ele_res": 82.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 14.0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Energy Shield": 90.0
+      },
+      "price_chaos": 7.0,
+      "rank": 9,
+      "of": 10,
+      "text": "Rarity: RARE\nEagle Fingers\nWarlock Gloves\nItem Level: 85\nImplicits: 0\nAdds 8 to 16 Fire Damage to Attacks\n14% increased Attack Speed\n+12 to maximum Energy Shield\n+81 to maximum Life\n+34% to Fire Resistance\n+48% to Lightning Resistance"
+     },
+     {
+      "name": "Pain Vise",
+      "base": "Hydrascale Gauntlets",
+      "item_level": 83,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "14% increased Attack Speed"
+       },
+       {
+        "type": "explicit",
+        "text": "+6 to Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+7 to Evasion Rating"
+       },
+       {
+        "type": "explicit",
+        "text": "+106 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+8% to Item Rarity"
+       },
+       {
+        "type": "explicit",
+        "text": "+36% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+16% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 106.0,
+       "ele_res": 52.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 14.0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 126.0,
+       "Evasion Rating": 127.0
+      },
+      "price_chaos": 1.0,
+      "rank": 10,
+      "of": 10,
+      "text": "Rarity: RARE\nPain Vise\nHydrascale Gauntlets\nItem Level: 83\nImplicits: 0\n14% increased Attack Speed\n+6 to Armour\n+7 to Evasion Rating\n+106 to maximum Life\n+8% to Item Rarity\n+36% to Fire Resistance\n+16% to Lightning Resistance"
      }
     ]
    }
@@ -5878,6 +9426,372 @@
       "rank": 10,
       "of": 10,
       "text": "Rarity: RARE\nDragon Goad\nArcanist Slippers\nQuality: 20\nItem Level: 65\nImplicits: 2\n5% increased Cooldown Recovery Rate\n+14% to Lightning Resistance\n46% increased Energy Shield\n+99 to maximum Life\n+22% to Fire Resistance\n+31% to Cold Resistance\n30% increased Movement Speed\n{crafted}+12% to Cold and Lightning Resistances"
+     }
+    ]
+   },
+   "chaos_res": {
+    "name": "Anarchy Sole",
+    "base": "Nightwind Slippers",
+    "item_level": 70,
+    "quality": 20,
+    "mods": [
+     {
+      "type": "implicit",
+      "text": "Gain 4% of Physical Damage as Extra Fire Damage"
+     },
+     {
+      "type": "implicit",
+      "text": "+14% to Lightning Resistance"
+     },
+     {
+      "type": "explicit",
+      "text": "+69 to maximum Life"
+     },
+     {
+      "type": "explicit",
+      "text": "Regenerate 30.6 Life per second"
+     },
+     {
+      "type": "explicit",
+      "text": "+31% to Fire Resistance"
+     },
+     {
+      "type": "explicit",
+      "text": "+25% to Chaos Resistance"
+     },
+     {
+      "type": "explicit",
+      "text": "30% increased Movement Speed"
+     },
+     {
+      "type": "crafted",
+      "text": "64% increased Armour"
+     }
+    ],
+    "pseudo": {
+     "life": 69.0,
+     "ele_res": 45.0,
+     "chaos_res": 25.0,
+     "movement_speed": 30.0,
+     "attack_speed": 0,
+     "ele_attack": 0.0
+    },
+    "defence_shown": {
+     "Energy Shield": 42.0
+    },
+    "price_chaos": 2.0,
+    "rank": 5,
+    "of": 6,
+    "text": "Rarity: RARE\nAnarchy Sole\nNightwind Slippers\nQuality: 20\nItem Level: 70\nImplicits: 2\nGain 4% of Physical Damage as Extra Fire Damage\n+14% to Lightning Resistance\n+69 to maximum Life\nRegenerate 30.6 Life per second\n+31% to Fire Resistance\n+25% to Chaos Resistance\n30% increased Movement Speed\n{crafted}64% increased Armour",
+    "thresholds": {
+     "pseudo_total_life": 60,
+     "pseudo_total_elemental_resistance": 40,
+     "pseudo_total_chaos_resistance": 20,
+     "pseudo_increased_movement_speed": 20
+    },
+    "key_mod": "chaos_res",
+    "from": "2026-11-29-rD/boots.json",
+    "candidates": [
+     {
+      "name": "Armageddon Span",
+      "base": "Arcanist Slippers",
+      "item_level": 74,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "15% chance to Avoid Elemental Ailments"
+       },
+       {
+        "type": "implicit",
+        "text": "33% chance to Avoid being Shocked"
+       },
+       {
+        "type": "explicit",
+        "text": "+103 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+42 to maximum Mana"
+       },
+       {
+        "type": "explicit",
+        "text": "+42% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+40% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+27% to Chaos Resistance"
+       },
+       {
+        "type": "crafted",
+        "text": "23% increased Movement Speed"
+       }
+      ],
+      "pseudo": {
+       "life": 103.0,
+       "ele_res": 82.0,
+       "chaos_res": 27.0,
+       "movement_speed": 23.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Energy Shield": 54.0
+      },
+      "price_chaos": 10.0,
+      "rank": 1,
+      "of": 6,
+      "text": "Rarity: RARE\nArmageddon Span\nArcanist Slippers\nItem Level: 74\nImplicits: 2\n15% chance to Avoid Elemental Ailments\n33% chance to Avoid being Shocked\n+103 to maximum Life\n+42 to maximum Mana\n+42% to Fire Resistance\n+40% to Cold Resistance\n+27% to Chaos Resistance\n{crafted}23% increased Movement Speed"
+     },
+     {
+      "name": "Blight Span",
+      "base": "Titan Greaves",
+      "item_level": 83,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "23% increased Armour"
+       },
+       {
+        "type": "explicit",
+        "text": "+110 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+38% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+29% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+26% to Chaos Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "10% increased Stun and Block Recovery"
+       },
+       {
+        "type": "crafted",
+        "text": "22% increased Movement Speed"
+       }
+      ],
+      "pseudo": {
+       "life": 110.0,
+       "ele_res": 67.0,
+       "chaos_res": 26.0,
+       "movement_speed": 22.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 311.0
+      },
+      "price_chaos": 9.0,
+      "rank": 2,
+      "of": 6,
+      "text": "Rarity: RARE\nBlight Span\nTitan Greaves\nItem Level: 83\nImplicits: 0\n23% increased Armour\n+110 to maximum Life\n+38% to Fire Resistance\n+29% to Lightning Resistance\n+26% to Chaos Resistance\n10% increased Stun and Block Recovery\n{crafted}22% increased Movement Speed"
+     },
+     {
+      "name": "Plague Tread",
+      "base": "Fugitive Boots",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "+23% to Chaos Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+12 to maximum Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+117 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+18 to maximum Mana"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "30% increased Movement Speed"
+       }
+      ],
+      "pseudo": {
+       "life": 117.0,
+       "ele_res": 47.0,
+       "chaos_res": 23.0,
+       "movement_speed": 30.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Evasion Rating": 127.0,
+       "Energy Shield": 48.0
+      },
+      "price_chaos": 10.0,
+      "rank": 3,
+      "of": 6,
+      "text": "Rarity: RARE\nPlague Tread\nFugitive Boots\nItem Level: 85\nImplicits: 1\n+23% to Chaos Resistance\n+12 to maximum Energy Shield\n+117 to maximum Life\n+18 to maximum Mana\n+47% to Fire Resistance\n30% increased Movement Speed"
+     },
+     {
+      "name": "Dragon League",
+      "base": "Chimerascale Boots",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "39% increased Armour and Evasion"
+       },
+       {
+        "type": "explicit",
+        "text": "+115 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+45% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+26% to Chaos Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "30% increased Movement Speed"
+       },
+       {
+        "type": "explicit",
+        "text": "41% increased Stun and Block Recovery"
+       }
+      ],
+      "pseudo": {
+       "life": 115.0,
+       "ele_res": 45.0,
+       "chaos_res": 26.0,
+       "movement_speed": 30.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 250.0,
+       "Evasion Rating": 250.0
+      },
+      "price_chaos": 7.0,
+      "rank": 4,
+      "of": 6,
+      "text": "Rarity: RARE\nDragon League\nChimerascale Boots\nItem Level: 85\nImplicits: 0\n39% increased Armour and Evasion\n+115 to maximum Life\n+45% to Lightning Resistance\n+26% to Chaos Resistance\n30% increased Movement Speed\n41% increased Stun and Block Recovery"
+     },
+     {
+      "name": "Anarchy Sole",
+      "base": "Nightwind Slippers",
+      "item_level": 70,
+      "quality": 20,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "Gain 4% of Physical Damage as Extra Fire Damage"
+       },
+       {
+        "type": "implicit",
+        "text": "+14% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+69 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "Regenerate 30.6 Life per second"
+       },
+       {
+        "type": "explicit",
+        "text": "+31% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+25% to Chaos Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "30% increased Movement Speed"
+       },
+       {
+        "type": "crafted",
+        "text": "64% increased Armour"
+       }
+      ],
+      "pseudo": {
+       "life": 69.0,
+       "ele_res": 45.0,
+       "chaos_res": 25.0,
+       "movement_speed": 30.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Energy Shield": 42.0
+      },
+      "price_chaos": 2.0,
+      "rank": 5,
+      "of": 6,
+      "text": "Rarity: RARE\nAnarchy Sole\nNightwind Slippers\nQuality: 20\nItem Level: 70\nImplicits: 2\nGain 4% of Physical Damage as Extra Fire Damage\n+14% to Lightning Resistance\n+69 to maximum Life\nRegenerate 30.6 Life per second\n+31% to Fire Resistance\n+25% to Chaos Resistance\n30% increased Movement Speed\n{crafted}64% increased Armour"
+     },
+     {
+      "name": "Bramble Spur",
+      "base": "Hydrascale Boots",
+      "item_level": 60,
+      "quality": 20,
+      "mods": [
+       {
+        "type": "explicit",
+        "text": "+68 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+40% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+21% to Chaos Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "25% increased Movement Speed"
+       },
+       {
+        "type": "crafted",
+        "text": "+21 to Dexterity"
+       }
+      ],
+      "pseudo": {
+       "life": 68.0,
+       "ele_res": 40.0,
+       "chaos_res": 21.0,
+       "movement_speed": 25.0,
+       "attack_speed": 0,
+       "ele_attack": 0.0
+      },
+      "defence_shown": {
+       "Armour": 132.0,
+       "Evasion Rating": 132.0
+      },
+      "price_chaos": 9.0,
+      "rank": 6,
+      "of": 6,
+      "text": "Rarity: RARE\nBramble Spur\nHydrascale Boots\nQuality: 20\nItem Level: 60\nImplicits: 0\n+68 to maximum Life\n+40% to Fire Resistance\n+21% to Chaos Resistance\n25% increased Movement Speed\n{crafted}+21 to Dexterity"
      }
     ]
    }
@@ -14744,6 +18658,530 @@
       "rank": 10,
       "of": 10,
       "text": "Rarity: RARE\nGloom Clasp\nCloth Belt\nItem Level: 85\nImplicits: 1\n16% increased Stun and Block Recovery\n+51 to Strength\n+112 to maximum Life\n+48% to Fire Resistance\n+42% to Lightning Resistance"
+     }
+    ]
+   },
+   "ele_attack": {
+    "name": "Doom Cord",
+    "base": "Leather Belt",
+    "item_level": 84,
+    "quality": 0,
+    "mods": [
+     {
+      "type": "implicit",
+      "text": "+28 to maximum Life"
+     },
+     {
+      "type": "explicit",
+      "text": "+14 to Strength"
+     },
+     {
+      "type": "explicit",
+      "text": "+44 to maximum Energy Shield"
+     },
+     {
+      "type": "explicit",
+      "text": "+103 to maximum Life"
+     },
+     {
+      "type": "explicit",
+      "text": "+42% to Cold Resistance"
+     },
+     {
+      "type": "explicit",
+      "text": "+46% to Lightning Resistance"
+     },
+     {
+      "type": "crafted",
+      "text": "29% increased Elemental Damage with Attack Skills"
+     }
+    ],
+    "pseudo": {
+     "life": 138.0,
+     "ele_res": 88.0,
+     "chaos_res": 0,
+     "movement_speed": 0.0,
+     "attack_speed": 0,
+     "ele_attack": 29.0
+    },
+    "defence_shown": {},
+    "price_chaos": 5.0,
+    "rank": 5,
+    "of": 10,
+    "text": "Rarity: RARE\nDoom Cord\nLeather Belt\nItem Level: 84\nImplicits: 1\n+28 to maximum Life\n+14 to Strength\n+44 to maximum Energy Shield\n+103 to maximum Life\n+42% to Cold Resistance\n+46% to Lightning Resistance\n{crafted}29% increased Elemental Damage with Attack Skills",
+    "thresholds": {
+     "pseudo_total_life": 80,
+     "pseudo_total_elemental_resistance": 50,
+     "pseudo_increased_elemental_damage_with_attack_skills": 25
+    },
+    "key_mod": "ele_attack",
+    "from": "2026-11-29-rD/belt.json",
+    "candidates": [
+     {
+      "name": "Demon Cord",
+      "base": "Leather Belt",
+      "item_level": 84,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "+39 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+41 to Strength"
+       },
+       {
+        "type": "explicit",
+        "text": "+50 to maximum Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+121 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+44% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "42% increased Elemental Damage with Attack Skills"
+       },
+       {
+        "type": "crafted",
+        "text": "+20% to Fire and Cold Resistances"
+       }
+      ],
+      "pseudo": {
+       "life": 180.5,
+       "ele_res": 84.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 42.0
+      },
+      "defence_shown": {},
+      "price_chaos": 10.0,
+      "rank": 1,
+      "of": 10,
+      "text": "Rarity: RARE\nDemon Cord\nLeather Belt\nItem Level: 84\nImplicits: 1\n+39 to maximum Life\n+41 to Strength\n+50 to maximum Energy Shield\n+121 to maximum Life\n+44% to Fire Resistance\n42% increased Elemental Damage with Attack Skills\n{crafted}+20% to Fire and Cold Resistances"
+     },
+     {
+      "name": "Torment Tether",
+      "base": "Rustic Sash",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "19% increased Global Physical Damage"
+       },
+       {
+        "type": "explicit",
+        "text": "+24 to Strength"
+       },
+       {
+        "type": "explicit",
+        "text": "+132 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+48% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+46% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "37% increased Elemental Damage with Attack Skills"
+       }
+      ],
+      "pseudo": {
+       "life": 144.0,
+       "ele_res": 94.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 37.0
+      },
+      "defence_shown": {},
+      "price_chaos": 10.0,
+      "rank": 2,
+      "of": 10,
+      "text": "Rarity: RARE\nTorment Tether\nRustic Sash\nItem Level: 85\nImplicits: 1\n19% increased Global Physical Damage\n+24 to Strength\n+132 to maximum Life\n+48% to Fire Resistance\n+46% to Cold Resistance\n37% increased Elemental Damage with Attack Skills"
+     },
+     {
+      "name": "Armageddon Bind",
+      "base": "Leather Belt",
+      "item_level": 74,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "+38 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+133 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "Regenerate 17 Life per second"
+       },
+       {
+        "type": "explicit",
+        "text": "+41 to maximum Mana"
+       },
+       {
+        "type": "explicit",
+        "text": "+33% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+43% to Lightning Resistance"
+       },
+       {
+        "type": "crafted",
+        "text": "29% increased Elemental Damage with Attack Skills"
+       }
+      ],
+      "pseudo": {
+       "life": 171.0,
+       "ele_res": 76.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 29.0
+      },
+      "defence_shown": {},
+      "price_chaos": 5.0,
+      "rank": 3,
+      "of": 10,
+      "text": "Rarity: RARE\nArmageddon Bind\nLeather Belt\nItem Level: 74\nImplicits: 1\n+38 to maximum Life\n+133 to maximum Life\nRegenerate 17 Life per second\n+41 to maximum Mana\n+33% to Fire Resistance\n+43% to Lightning Resistance\n{crafted}29% increased Elemental Damage with Attack Skills"
+     },
+     {
+      "name": "Grim Strap",
+      "base": "Heavy Belt",
+      "item_level": 75,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "+27 to Strength"
+       },
+       {
+        "type": "explicit",
+        "text": "+30 to Strength"
+       },
+       {
+        "type": "explicit",
+        "text": "+16 to maximum Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+136 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+45% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+29% to Lightning Resistance"
+       },
+       {
+        "type": "crafted",
+        "text": "32% increased Elemental Damage with Attack Skills"
+       }
+      ],
+      "pseudo": {
+       "life": 164.5,
+       "ele_res": 74.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 32.0
+      },
+      "defence_shown": {},
+      "price_chaos": 5.0,
+      "rank": 4,
+      "of": 10,
+      "text": "Rarity: RARE\nGrim Strap\nHeavy Belt\nItem Level: 75\nImplicits: 1\n+27 to Strength\n+30 to Strength\n+16 to maximum Energy Shield\n+136 to maximum Life\n+45% to Cold Resistance\n+29% to Lightning Resistance\n{crafted}32% increased Elemental Damage with Attack Skills"
+     },
+     {
+      "name": "Doom Cord",
+      "base": "Leather Belt",
+      "item_level": 84,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "+28 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+14 to Strength"
+       },
+       {
+        "type": "explicit",
+        "text": "+44 to maximum Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+103 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+42% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+46% to Lightning Resistance"
+       },
+       {
+        "type": "crafted",
+        "text": "29% increased Elemental Damage with Attack Skills"
+       }
+      ],
+      "pseudo": {
+       "life": 138.0,
+       "ele_res": 88.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 29.0
+      },
+      "defence_shown": {},
+      "price_chaos": 5.0,
+      "rank": 5,
+      "of": 10,
+      "text": "Rarity: RARE\nDoom Cord\nLeather Belt\nItem Level: 84\nImplicits: 1\n+28 to maximum Life\n+14 to Strength\n+44 to maximum Energy Shield\n+103 to maximum Life\n+42% to Cold Resistance\n+46% to Lightning Resistance\n{crafted}29% increased Elemental Damage with Attack Skills"
+     },
+     {
+      "name": "Dusk Snare",
+      "base": "Leather Belt",
+      "item_level": 74,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "+39 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "12% reduced Enemy Stun Threshold"
+       },
+       {
+        "type": "explicit",
+        "text": "+123 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+30% to Fire Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "34% increased Elemental Damage with Attack Skills"
+       },
+       {
+        "type": "crafted",
+        "text": "+21% to Lightning Resistance"
+       }
+      ],
+      "pseudo": {
+       "life": 162.0,
+       "ele_res": 51.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 34.0
+      },
+      "defence_shown": {},
+      "price_chaos": 10.0,
+      "rank": 6,
+      "of": 10,
+      "text": "Rarity: RARE\nDusk Snare\nLeather Belt\nItem Level: 74\nImplicits: 1\n+39 to maximum Life\n12% reduced Enemy Stun Threshold\n+123 to maximum Life\n+30% to Fire Resistance\n34% increased Elemental Damage with Attack Skills\n{crafted}+21% to Lightning Resistance"
+     },
+     {
+      "name": "Blood Lock",
+      "base": "Studded Belt",
+      "item_level": 84,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "29% increased Stun Duration on Enemies"
+       },
+       {
+        "type": "explicit",
+        "text": "+131 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+20% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "40% increased Elemental Damage with Attack Skills"
+       }
+      ],
+      "pseudo": {
+       "life": 131.0,
+       "ele_res": 67.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 40.0
+      },
+      "defence_shown": {},
+      "price_chaos": 5.0,
+      "rank": 7,
+      "of": 10,
+      "text": "Rarity: RARE\nBlood Lock\nStudded Belt\nItem Level: 84\nImplicits: 1\n29% increased Stun Duration on Enemies\n+131 to maximum Life\n+20% to Cold Resistance\n+47% to Lightning Resistance\n40% increased Elemental Damage with Attack Skills"
+     },
+     {
+      "name": "Wrath Bond",
+      "base": "Rustic Sash",
+      "item_level": 71,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "21% increased Global Physical Damage"
+       },
+       {
+        "type": "explicit",
+        "text": "+29 to maximum Energy Shield"
+       },
+       {
+        "type": "explicit",
+        "text": "+137 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "Regenerate 31.7 Life per second"
+       },
+       {
+        "type": "explicit",
+        "text": "+38% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+36% to Lightning Resistance"
+       },
+       {
+        "type": "crafted",
+        "text": "32% increased Elemental Damage with Attack Skills"
+       }
+      ],
+      "pseudo": {
+       "life": 137.0,
+       "ele_res": 74.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 32.0
+      },
+      "defence_shown": {},
+      "price_chaos": 10.0,
+      "rank": 8,
+      "of": 10,
+      "text": "Rarity: RARE\nWrath Bond\nRustic Sash\nItem Level: 71\nImplicits: 1\n21% increased Global Physical Damage\n+29 to maximum Energy Shield\n+137 to maximum Life\nRegenerate 31.7 Life per second\n+38% to Cold Resistance\n+36% to Lightning Resistance\n{crafted}32% increased Elemental Damage with Attack Skills"
+     },
+     {
+      "name": "Morbid Twine",
+      "base": "Heavy Belt",
+      "item_level": 81,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "+27 to Strength"
+       },
+       {
+        "type": "explicit",
+        "text": "+104 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "+36% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+39% to Lightning Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "41% increased Elemental Damage with Attack Skills"
+       }
+      ],
+      "pseudo": {
+       "life": 117.5,
+       "ele_res": 75.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 41.0
+      },
+      "defence_shown": {},
+      "price_chaos": 7.0,
+      "rank": 9,
+      "of": 10,
+      "text": "Rarity: RARE\nMorbid Twine\nHeavy Belt\nItem Level: 81\nImplicits: 1\n+27 to Strength\n+104 to maximum Life\n+36% to Cold Resistance\n+39% to Lightning Resistance\n41% increased Elemental Damage with Attack Skills"
+     },
+     {
+      "name": "Corpse Cord",
+      "base": "Rustic Sash",
+      "item_level": 85,
+      "quality": 0,
+      "mods": [
+       {
+        "type": "implicit",
+        "text": "17% increased Global Physical Damage"
+       },
+       {
+        "type": "explicit",
+        "text": "+126 to maximum Life"
+       },
+       {
+        "type": "explicit",
+        "text": "Regenerate 45.1 Life per second"
+       },
+       {
+        "type": "explicit",
+        "text": "+44 to maximum Mana"
+       },
+       {
+        "type": "explicit",
+        "text": "+47% to Cold Resistance"
+       },
+       {
+        "type": "explicit",
+        "text": "+34% to Lightning Resistance"
+       },
+       {
+        "type": "crafted",
+        "text": "32% increased Elemental Damage with Attack Skills"
+       }
+      ],
+      "pseudo": {
+       "life": 126.0,
+       "ele_res": 81.0,
+       "chaos_res": 0,
+       "movement_speed": 0.0,
+       "attack_speed": 0,
+       "ele_attack": 32.0
+      },
+      "defence_shown": {},
+      "price_chaos": 10.0,
+      "rank": 10,
+      "of": 10,
+      "text": "Rarity: RARE\nCorpse Cord\nRustic Sash\nItem Level: 85\nImplicits: 1\n17% increased Global Physical Damage\n+126 to maximum Life\nRegenerate 45.1 Life per second\n+44 to maximum Mana\n+47% to Cold Resistance\n+34% to Lightning Resistance\n{crafted}32% increased Elemental Damage with Attack Skills"
      }
     ]
    }

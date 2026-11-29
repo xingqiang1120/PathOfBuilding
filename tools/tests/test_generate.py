@@ -331,6 +331,18 @@ class GenerateTest(unittest.TestCase):
                 self.assertIn(group, slots[slot], slot)
         self.assertIn("strength", slots["Belt"])
         self.assertNotEqual(slots["Ring 1"]["strength"]["text"], slots["Ring 2"]["strength"]["text"])
+        # v28: round D groups (one resistance line fewer) on the armour slots and the belt
+        for group in ("chaos_res", "high_armour", "high_evasion", "high_es"):
+            self.assertIn(group, slots["Body Armour"])
+        for slot in ("Helmet", "Gloves", "Boots"):
+            self.assertIn("chaos_res", slots[slot])
+        self.assertIn("attack_speed", slots["Gloves"])
+        self.assertIn("ele_attack", slots["Belt"])
+        self.assertIn("Chaos Resistance", slots["Boots"]["chaos_res"]["text"])
+        self.assertIn("increased Attack Speed", slots["Gloves"]["attack_speed"]["text"])
+        self.assertIn("Elemental Damage with Attack Skills", slots["Belt"]["ele_attack"]["text"])
+        self.assertEqual(slots["Boots"]["chaos_res"]["of"], 6)  # the pool has 6 listings; the 5th is worn
+        self.assertEqual(slots["Boots"]["chaos_res"]["rank"], 5)
         g = generate.Generator("Cleave", "Slayer")
         armour, _ = generate.armour_set("Str")
         g.state = [{"type": "item_equip", "slot": s, "raw": raw} for s, raw in armour.items()]
@@ -341,17 +353,47 @@ class GenerateTest(unittest.TestCase):
             by_slot.setdefault(slot, set()).add(group)
             self.assertEqual(move[0]["slot"], slot)
         self.assertEqual(set(by_slot), set(generate.FILL_SLOTS))
+        self.assertEqual(len(generate.FILL_SLOTS), 8)  # v28: every rare slot
         self.assertEqual(by_slot["Ring 1"], {"chaos_res", "strength", "dexterity", "intelligence"})  # not the worn accuracy ring
-        self.assertEqual(by_slot["Belt"], {"strength"})
+        self.assertEqual(by_slot["Belt"], {"strength", "ele_attack"})
+        self.assertEqual(by_slot["Body Armour"], {"evasion", "energy_shield", "chaos_res", "high_armour", "high_evasion", "high_es"})  # not the worn armour chest
+        self.assertEqual(by_slot["Gloves"], {"evasion", "energy_shield", "chaos_res", "attack_speed"})
+        g.state.append({"type": "item_equip", "slot": "Helmet", "raw": generate.with_enchant(armour["Helmet"], "40% increased Cleave Damage")})
+        for slot, group, move in g.fill_candidates():
+            if slot == "Helmet":
+                self.assertIn("{enchant}40% increased Cleave Damage", move[0]["raw"], group)  # the helmet enchant moves with the slot
         for slot, group, move in cands:
             if slot == "Amulet":
                 self.assertIn("{enchant}Allocates Eagle Eye", move[0]["raw"], group)
         d = generate.Generator("Storm Call", "Assassin", build_around="Doryani's Prototype")
         d.state = list(g.state)
-        self.assertEqual({slot for slot, _, _ in d.fill_candidates()}, {"Amulet", "Belt"})  # the rewritten rings stay
+        # the rewritten rings and the unique's slot (Body Armour) stay; the other rare slots take part (v28)
+        self.assertEqual({slot for slot, _, _ in d.fill_candidates()}, {"Amulet", "Belt", "Helmet", "Gloves", "Boots"})
         self.assertEqual(generate.gear_attributes(g.state)["Str"], 0)
         self.assertEqual(generate.gear_attributes([{"type": "item_equip", "slot": "Ring 1", "raw": "Rarity: RARE\nx\ny\nImplicits: 1\n+10 to all Attributes\n+40 to Strength\n{crafted}+5 to Strength and Dexterity"}]),
                          {"Str": 55, "Dex": 15, "Int": 10})
+
+    def test_overcap_value_in_the_score(self):
+        # v28: resistance over 75% counts OVERCAP_VALUE a point up to OVERCAP_CAP over; nothing with the cap at 0
+        g = generate.Generator.__new__(generate.Generator)
+        g.profile, g.resists_later, g.attributes_later, g.life_floor_later = None, False, True, True
+        m = {"FireResist": 75, "ColdResist": 75, "LightningResist": 75, "ChaosResist": 75, "ChaosMaximumHitTaken": 1000,
+             "ManaUnreserved": 100, "LifeUnreserved": 100, "passivePointsUsed": 0, "passivePointsAvailable": 120}
+        base = g.penalty(m)
+        over = dict(m, FireResist=120, ColdResist=90, LightningResist=75)
+        old = generate.OVERCAP_CAP
+        try:
+            generate.OVERCAP_CAP = 0
+            self.assertAlmostEqual(g.penalty(over), base)
+            generate.OVERCAP_CAP = 30
+            self.assertAlmostEqual(g.penalty(over), base - (30 + 15) * generate.OVERCAP_VALUE)  # 120 counts 30, 90 counts 15
+            generate.OVERCAP_CAP = 15
+            self.assertAlmostEqual(g.penalty(over), base - (15 + 15) * generate.OVERCAP_VALUE)
+            under = dict(m, FireResist=60)
+            self.assertAlmostEqual(g.penalty(under), base + 15 * 0.05)  # under the cap is unchanged
+        finally:
+            generate.OVERCAP_CAP = old
+        self.assertEqual(generate.resists(over), {"FireResist": 120, "ColdResist": 90, "LightningResist": 75, "ChaosResist": 75})
 
     def test_crit_archetype_gear(self):
         hybrid = generate.weapon_options(self.new["skillInfo"], "Int")[0][1][0]["raw"]

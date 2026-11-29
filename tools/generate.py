@@ -147,6 +147,9 @@ FILL_SLOTS = ("Body Armour", "Helmet", "Gloves", "Boots", "Ring 1", "Ring 2", "A
 # v28: resistance over the 75% cap counts OVERCAP_VALUE a point, up to OVERCAP_CAP points over (0 = overcap is worth
 # nothing). 0.002 a point: 30 points over on one element are worth 0.06, about two thirds of a 10% DPS node.
 OVERCAP_CAP = float(os.environ.get("POB_OVERCAP_CAP", "0"))
+# v28 experiment: the gear fill tries every listing of a group (its 10 candidates), not only the worn rank; the listing
+# with one resistance line fewer and more life or damage then wins on its own (POB_FILL_CANDIDATES=all)
+FILL_ALL_CANDIDATES = os.environ.get("POB_FILL_CANDIDATES", "rank") == "all"
 OVERCAP_VALUE = 0.002
 RESISTS = ("FireResist", "ColdResist", "LightningResist", "ChaosResist")  # PoB's values are capped; <res>OverCap is the surplus
 
@@ -1511,12 +1514,14 @@ class Generator:
             if not worn:
                 continue
             enchants = [x[len("{enchant}"):] for x in worn.splitlines() if x.startswith("{enchant}")]
-            for group in GEAR_TEMPLATES["slots"][slot]:
-                raw = market_item(slot, group, avoid)
-                for line in enchants:  # the amulet's anoint moves with the slot
-                    raw = with_enchant(raw, line)
-                if raw != worn:
-                    out.append((slot, group, [{"type": "item_equip", "slot": slot, "raw": raw}]))
+            for group, g in GEAR_TEMPLATES["slots"][slot].items():
+                options = ([(f"{group} #{c['rank']}", c["text"]) for c in g["candidates"]] if FILL_ALL_CANDIDATES and not avoid
+                           else [(group, market_item(slot, group, avoid))])
+                for label, raw in options:
+                    for line in enchants:  # the amulet's anoint and the helmet enchant move with the slot
+                        raw = with_enchant(raw, line)
+                    if raw != worn:
+                        out.append((slot, label, [{"type": "item_equip", "slot": slot, "raw": raw}]))
         return out
 
     def fill_gear(self):
